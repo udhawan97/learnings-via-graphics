@@ -149,6 +149,8 @@ def check(base, head, reason):
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if probe.returncode == 0:
             hold = f"The existing brief {slug} lost its archive entry."
+        else:
+            raise ValueError(f"Completed edition {slug} cannot be removed")
     if after.keys() - before.keys() - added:
         raise ValueError("New archive entries must include the edition files in this change")
     print("Newly indexed editions | " + (", ".join(sorted(added)) or "none"))

@@ -121,6 +121,16 @@ class CoverageCheck(unittest.TestCase):
         self.git("add", ".")
         self.assertIn("lost its archive entry", self.check(expected=1))
 
+    def test_completed_edition_cannot_be_deleted_with_its_archive_entry(self):
+        path = self.root / "archive.md"
+        path.write_text("# Archive\n", encoding="utf-8")
+        for child in (self.root / "editions/original").iterdir():
+            child.unlink()
+        (self.root / "editions/original").rmdir()
+        self.git("add", ".")
+        self.assertIn("cannot be removed",
+                      self.check("--exception", "Documented maintenance", expected=1))
+
     def test_same_edition_cannot_be_indexed_twice_under_one_topic(self):
         with (self.root / "archive.md").open("a", encoding="utf-8") as index:
             index.write("\n**[Duplicate](editions/original/brief.md)**\n")
