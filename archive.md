@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**20 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**21 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -42,6 +42,13 @@
 - **Check:** [sources and limits](editions/2026-11-17-idempotency-key/sources.md)
 
 ### Files & reliability
+
+**[Why can a checksum spot changed bytes but not prove who sent them?](editions/2026-11-30-checksum-origin/brief.md)** · November 30, 2026 · Foundation with current NIST, Python and Sigstore guidance
+
+- **Read:** [visual brief](editions/2026-11-30-checksum-origin/brief.md) · [full guide (HTML)](editions/2026-11-30-checksum-origin/index.html)
+- **See:** [checksum and publisher-origin gates](editions/2026-11-30-checksum-origin/assets/checksum-two-gates.svg)
+- **Try:** [15-minute download-verification card](editions/2026-11-30-checksum-origin/download-verification-card.md)
+- **Check:** [sources and limitations](editions/2026-11-30-checksum-origin/sources.md)
 
 **[Safe Saves: atomic replacement vs durability](editions/2026-10-13-safe-saves/brief.md)** · October 13, 2026 · Foundation
 
