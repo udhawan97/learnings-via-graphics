@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">A checksum match and a publisher-origin check answer different questions</title>
+  <desc id="desc">The first gate compares a locally calculated file digest with an expected digest and answers whether the bytes match that expectation. A branch shows that an attacker can replace both an unsigned file and the checksum so they still match. The second gate verifies a signature and expected publisher identity and issuer, adding origin evidence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#243b64" stroke-width="2"/></marker>
+    <style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#17233b}.title{font-size:25px;font-weight:700}.label{font-size:19px;font-weight:700}.small{font-size:16px}.tiny{font-size:14px}.line{stroke:#243b64;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#8a4b18;stroke-width:3;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="#f7f9fc"/>
+  <text x="40" y="52" class="title">Two gates, two claims</text>
+
+  <rect x="40" y="98" width="210" height="112" rx="16" fill="#e8eef7" stroke="#526b91" stroke-width="2"/>
+  <text x="145" y="137" text-anchor="middle" class="label">Downloaded file</text>
+  <text x="145" y="166" text-anchor="middle" class="small">calculate SHA-256</text>
+  <text x="145" y="191" text-anchor="middle" class="tiny">local bytes → digest</text>
+
+  <path d="M260 154 H330" class="line"/>
+  <rect x="350" y="88" width="240" height="132" rx="16" fill="#dbeafe" stroke="#315ba2" stroke-width="2"/>
+  <text x="470" y="126" text-anchor="middle" class="label">Gate 1 · Compare</text>
+  <text x="470" y="156" text-anchor="middle" class="small">calculated digest</text>
+  <text x="470" y="180" text-anchor="middle" class="small">= expected digest?</text>
+  <text x="470" y="204" text-anchor="middle" class="tiny">answers: do bytes match?</text>
+
+  <path d="M600 154 H670" class="line"/>
+  <rect x="690" y="98" width="230" height="112" rx="16" fill="#dcfce7" stroke="#25774a" stroke-width="2"/>
+  <text x="805" y="137" text-anchor="middle" class="label">Byte evidence</text>
+  <text x="805" y="166" text-anchor="middle" class="small">same expectation,</text>
+  <text x="805" y="190" text-anchor="middle" class="small">same digest</text>
+
+  <rect x="120" y="286" width="270" height="126" rx="16" fill="#fff1c7" stroke="#9b6111" stroke-width="2"/>
+  <text x="255" y="324" text-anchor="middle" class="label">Failure branch</text>
+  <text x="255" y="354" text-anchor="middle" class="small">unknown mirror replaces</text>
+  <text x="255" y="378" text-anchor="middle" class="small">file + checksum together</text>
+  <text x="255" y="401" text-anchor="middle" class="tiny">Gate 1 can still pass</text>
+  <path d="M390 349 C450 349 455 244 470 226" class="dash"/>
+
+  <rect x="500" y="286" width="220" height="126" rx="16" fill="#efe6ff" stroke="#6f4aa5" stroke-width="2"/>
+  <text x="610" y="324" text-anchor="middle" class="label">Gate 2 · Verify</text>
+  <text x="610" y="354" text-anchor="middle" class="small">signature + digest</text>
+  <text x="610" y="378" text-anchor="middle" class="small">identity + issuer</text>
+  <text x="610" y="401" text-anchor="middle" class="tiny">answers: who signed?</text>
+  <path d="M730 349 H770" class="line"/>
+  <rect x="790" y="286" width="130" height="126" rx="16" fill="#dcfce7" stroke="#25774a" stroke-width="2"/>
+  <text x="855" y="330" text-anchor="middle" class="label">Origin</text>
+  <text x="855" y="358" text-anchor="middle" class="small">evidence</text>
+  <text x="855" y="390" text-anchor="middle" class="tiny">not a safety</text>
+  <text x="855" y="410" text-anchor="middle" class="tiny">guarantee</text>
+
+  <rect x="40" y="474" width="880" height="78" rx="14" fill="#eef2f7" stroke="#526b91" stroke-width="2"/>
+  <text x="480" y="507" text-anchor="middle" class="label">Decision rule</text>
+  <text x="480" y="534" text-anchor="middle" class="small">A matching hash checks bytes against an expectation; trust evidence explains why that expectation or signer should be believed.</text>
+  <text x="40" y="582" class="tiny">Conceptual model · no real project or compromise is depicted</text>
+</svg>
