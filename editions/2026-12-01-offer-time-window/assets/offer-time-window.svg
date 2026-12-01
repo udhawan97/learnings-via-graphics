@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Two job offers compared across the same two-year window</title>
+  <desc id="desc">An invented example shows Offer A with an eighty-two-thousand-dollar salary and six-thousand-dollar signing bonus. It leads in year one but totals one hundred seventy thousand dollars over two years. Offer B pays eighty-six thousand dollars each year and totals one hundred seventy-two thousand dollars. Conditional, vested and noncash items remain separate.</desc>
+  <defs>
+    <style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#17233b}.heading{font-size:26px;font-weight:750}.label{font-size:19px;font-weight:700}.body{font-size:16px}.small{font-size:14px}.amount{font-size:22px;font-weight:750}.line{stroke:#40597e;stroke-width:3}</style>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="#f7f9fc"/>
+  <text x="40" y="50" class="heading">Normalize the horizon before comparing the headline</text>
+  <text x="40" y="78" class="body">Invented gross-cash example · unchanged salary · 24 months employed</text>
+
+  <rect x="40" y="112" width="120" height="350" rx="16" fill="#e8eef7" stroke="#526b91" stroke-width="2"/>
+  <text x="100" y="154" text-anchor="middle" class="label">Offer A</text>
+  <text x="100" y="202" text-anchor="middle" class="body">Salary</text>
+  <text x="100" y="228" text-anchor="middle" class="amount">$82k</text>
+  <text x="100" y="278" text-anchor="middle" class="body">Signing</text>
+  <text x="100" y="304" text-anchor="middle" class="amount">$6k</text>
+  <text x="100" y="330" text-anchor="middle" class="small">one time</text>
+
+  <rect x="190" y="112" width="300" height="158" rx="16" fill="#fff1c7" stroke="#9b6111" stroke-width="2"/>
+  <text x="340" y="150" text-anchor="middle" class="label">Year 1</text>
+  <text x="340" y="192" text-anchor="middle" class="body">$82k salary + $6k signing</text>
+  <text x="340" y="234" text-anchor="middle" class="amount">$88k</text>
+  <rect x="190" y="304" width="300" height="158" rx="16" fill="#e8eef7" stroke="#526b91" stroke-width="2"/>
+  <text x="340" y="342" text-anchor="middle" class="label">Year 2</text>
+  <text x="340" y="384" text-anchor="middle" class="body">$82k salary · bonus does not repeat</text>
+  <text x="340" y="426" text-anchor="middle" class="amount">$82k</text>
+
+  <line x1="520" y1="112" x2="520" y2="462" class="line"/>
+
+  <rect x="550" y="112" width="120" height="350" rx="16" fill="#e8eef7" stroke="#526b91" stroke-width="2"/>
+  <text x="610" y="154" text-anchor="middle" class="label">Offer B</text>
+  <text x="610" y="232" text-anchor="middle" class="body">Salary</text>
+  <text x="610" y="262" text-anchor="middle" class="amount">$86k</text>
+  <text x="610" y="306" text-anchor="middle" class="small">repeats each</text>
+  <text x="610" y="328" text-anchor="middle" class="small">year</text>
+
+  <rect x="700" y="112" width="220" height="158" rx="16" fill="#dcfce7" stroke="#25774a" stroke-width="2"/>
+  <text x="810" y="150" text-anchor="middle" class="label">Year 1</text>
+  <text x="810" y="194" text-anchor="middle" class="body">$86k salary</text>
+  <text x="810" y="234" text-anchor="middle" class="amount">$86k</text>
+  <rect x="700" y="304" width="220" height="158" rx="16" fill="#dcfce7" stroke="#25774a" stroke-width="2"/>
+  <text x="810" y="342" text-anchor="middle" class="label">Year 2</text>
+  <text x="810" y="386" text-anchor="middle" class="body">$86k salary</text>
+  <text x="810" y="426" text-anchor="middle" class="amount">$86k</text>
+
+  <rect x="40" y="492" width="420" height="76" rx="14" fill="#fff1c7" stroke="#9b6111" stroke-width="2"/>
+  <text x="250" y="524" text-anchor="middle" class="label">Offer A · two-year cash</text>
+  <text x="250" y="553" text-anchor="middle" class="amount">$170k</text>
+  <rect x="500" y="492" width="420" height="76" rx="14" fill="#dcfce7" stroke="#25774a" stroke-width="2"/>
+  <text x="710" y="524" text-anchor="middle" class="label">Offer B · two-year cash</text>
+  <text x="710" y="553" text-anchor="middle" class="amount">$172k</text>
+  <text x="40" y="590" class="small">Keep conditional bonuses, vesting, noncash benefits and personal costs in separate rows.</text>
+</svg>

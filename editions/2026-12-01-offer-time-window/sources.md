@@ -1,0 +1,29 @@
+# Sources and claim ledger — Comparing offers on one timeline
+
+- Primary category / established track: `Work & money / Career & Independence`
+- Topic: `Pay & benefits`
+- Reading layers: [Visual brief](brief.md) · [Full guide](index.html)
+- Edition title: `Why can a bigger first-year offer pay less over two years?`
+- Reporting as of (America/Chicago): `2026-12-01`
+- Last fact checked: `2026-12-01`
+
+| Claim or section | Status | Primary source URL | Source publication/update date | Access date | Notes, competing evidence and uncertainty |
+| --- | --- | --- | --- | --- | --- |
+| Employer Costs for Employee Compensation separates wages and salaries from benefit costs; for private-industry workers in June 2026, wages and salaries were 70.0% and benefit costs 30.0% of average employer compensation cost | Confirmed current statistic | [U.S. Bureau of Labor Statistics — ECEC, June 2026](https://www.bls.gov/news.release/ecec.nr0.htm) | Released September 9, 2026; data for June 2026 | 2026-12-01 | Group averages are context, not a multiplier for an individual offer or the worker's personal benefit value. |
+| Bonuses, including payments for signing a contract that establishes an employer-employee relationship, are wages; bonuses are among supplemental wages for federal withholding rules | Confirmed current tax administration guidance | [IRS Publication 15 (2026), sections 5 and 7](https://www.irs.gov/publications/p15) | 2026 edition; living HTML publication | 2026-12-01 | The lesson does not estimate taxes or net pay. State and individual treatment can differ. |
+| A worker's own retirement-plan contributions are always vested; employer contributions may use plan-specific vesting schedules | Confirmed plan-rule foundation | [IRS — Retirement topics: Vesting](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-vesting) | Living guidance; page undated | 2026-12-01 | Plan type and terms matter. Read the actual Summary Plan Description rather than assuming a schedule. |
+| Participation, employer contributions and vesting rules vary by retirement plan; workers should review the plan's Summary Plan Description | Confirmed plan guidance | [U.S. Department of Labor — Retirement Plans and ERISA FAQ](https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs/retirement-plans-and-erisa) | Living guidance; page undated | 2026-12-01 | The guide gives federal foundations, not individualized legal advice. |
+| Comparing recurring and one-time cash over a common horizon can reverse a first-year ranking | Editorial arithmetic synthesis | This edition's invented worked example | 2026-12-01 | 2026-12-01 | Assumes unchanged salaries, 24 months employed and no repayment term. It excludes taxes, raises and other compensation. |
+
+## Worked-example status
+
+Offers A, B, X and Y and every dollar amount are invented teaching examples. No real employer, offer, tax result or recommendation is represented.
+
+## Artifacts and validation
+
+- Visual: `assets/offer-time-window.svg`; original invented timeline comparison with title, description, labels and adjacent text equivalent.
+- Practice: `offer-comparison-card.md`; a 20-minute worksheet that separates guaranteed cash from conditional, delayed and noncash terms without requesting public disclosure of real offers.
+- Review: sequential pre-draft and exact-final review from facts, domain, teaching, accessibility/design, and safety/minimalism perspectives.
+- Checks actually run: recorded in the delivery PR. Static parsing does not establish screen-reader behavior or appearance in every browser.
+
+**Limit:** This lesson is a comparison method, not individualized tax, legal, investment or employment advice. Written offer and plan documents control their own terms.

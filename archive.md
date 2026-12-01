@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**21 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**22 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -192,6 +192,13 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 - **Check:** [sources and limitations](editions/2026-11-18-portfolio-evidence-chain/sources.md)
 
 ### Pay & benefits
+
+**[Why can a bigger first-year offer pay less over two years?](editions/2026-12-01-offer-time-window/brief.md)** · December 1, 2026 · Foundation with current BLS, IRS and Department of Labor guidance
+
+- **Read:** [visual brief](editions/2026-12-01-offer-time-window/brief.md) · [full guide (HTML)](editions/2026-12-01-offer-time-window/index.html)
+- **See:** [two-year offer timeline](editions/2026-12-01-offer-time-window/assets/offer-time-window.svg)
+- **Try:** [20-minute offer comparison card](editions/2026-12-01-offer-time-window/offer-comparison-card.md)
+- **Check:** [sources and limitations](editions/2026-12-01-offer-time-window/sources.md)
 
 **[Where did the rest of my paycheck go?](editions/2026-11-23-read-a-pay-stub/brief.md)** · November 23, 2026 · Foundation with current federal guidance
 
