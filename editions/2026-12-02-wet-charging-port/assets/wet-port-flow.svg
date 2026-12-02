@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Safe response flow for a wet charging port</title>
+  <desc id="desc">A four-step path starts with a wet connector or liquid alert, disconnects power with dry hands, leaves the empty port downward at room temperature with airflow, and retries only when manufacturer guidance permits. A repeated alert returns to waiting or service. Heat, damage, burning odor, or smoke leads to stopping use and urgent guidance.</desc>
+  <defs>
+    <style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#17233b}.heading{font-size:27px;font-weight:760}.step{font-size:19px;font-weight:750}.body{font-size:15px}.small{font-size:13px}.arrow{stroke:#47627f;stroke-width:4;fill:none;marker-end:url(#arrow)}.return{stroke:#8a5b16;stroke-width:3;fill:none;stroke-dasharray:7 6;marker-end:url(#arrow-warn)}</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#47627f"/></marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8a5b16"/></marker>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="#f7f9fc"/>
+  <text x="40" y="48" class="heading">Treat the alert as a stop signal</text>
+  <text x="40" y="76" class="body">A decision model — use the instructions for your exact device</text>
+
+  <rect x="40" y="112" width="190" height="150" rx="18" fill="#fff0ef" stroke="#a5453e" stroke-width="2"/>
+  <circle cx="72" cy="145" r="18" fill="#a5453e"/><text x="72" y="152" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">1</text>
+  <text x="96" y="150" class="step">STOP</text>
+  <text x="60" y="190" class="body">Liquid alert or wet</text>
+  <text x="60" y="213" class="body">connector</text>
+  <text x="60" y="240" class="small">Do not force a charge</text>
+
+  <path d="M230 187 H265" class="arrow"/>
+  <rect x="275" y="112" width="190" height="150" rx="18" fill="#fff7df" stroke="#9b6a17" stroke-width="2"/>
+  <circle cx="307" cy="145" r="18" fill="#9b6a17"/><text x="307" y="152" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">2</text>
+  <text x="331" y="150" class="step">UNPLUG</text>
+  <text x="295" y="190" class="body">Dry hands first</text>
+  <text x="295" y="213" class="body">Disconnect wall power</text>
+  <text x="295" y="236" class="body">and both cable ends</text>
+
+  <path d="M465 187 H500" class="arrow"/>
+  <rect x="510" y="112" width="190" height="150" rx="18" fill="#e7f3ff" stroke="#356a9a" stroke-width="2"/>
+  <circle cx="542" cy="145" r="18" fill="#356a9a"/><text x="542" y="152" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">3</text>
+  <text x="566" y="150" class="step">DRY</text>
+  <text x="530" y="190" class="body">Port empty and down</text>
+  <text x="530" y="213" class="body">Room temperature</text>
+  <text x="530" y="236" class="body">Dry air and patience</text>
+
+  <path d="M700 187 H735" class="arrow"/>
+  <rect x="745" y="112" width="175" height="150" rx="18" fill="#e5f7ed" stroke="#29764d" stroke-width="2"/>
+  <circle cx="777" cy="145" r="18" fill="#29764d"/><text x="777" y="152" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">4</text>
+  <text x="801" y="150" class="step">RETRY</text>
+  <text x="765" y="190" class="body">Only when the device</text>
+  <text x="765" y="213" class="body">or maker says ready</text>
+  <text x="765" y="240" class="small">Use model-specific timing</text>
+
+  <rect x="70" y="324" width="370" height="112" rx="16" fill="#fff7df" stroke="#9b6a17" stroke-width="2"/>
+  <text x="92" y="359" class="step">Alert returns?</text>
+  <text x="92" y="390" class="body">Keep disconnected. Wait longer or follow</text>
+  <text x="92" y="414" class="body">the manufacturer's service path.</text>
+  <path d="M745 232 C690 300 530 294 435 323" class="return"/>
+  <path d="M250 324 C270 289 432 289 520 262" class="return"/>
+
+  <rect x="520" y="324" width="370" height="112" rx="16" fill="#fff0ef" stroke="#a5453e" stroke-width="2"/>
+  <text x="542" y="359" class="step">Heat, damage, odor or smoke?</text>
+  <text x="542" y="390" class="body">Stop using the device. Do not attempt a home</text>
+  <text x="542" y="414" class="body">repair; follow urgent service or emergency guidance.</text>
+
+  <rect x="40" y="476" width="880" height="84" rx="16" fill="#e8eef7" stroke="#526b91" stroke-width="2"/>
+  <text x="65" y="510" class="step">Leave the port empty</text>
+  <text x="65" y="538" class="body">No heat · no compressed air · no rice · no swabs, paper or tools · no convenience override</text>
+  <text x="40" y="586" class="small">Water resistance does not authorize wet charging. Never wet equipment to test this flow.</text>
+</svg>

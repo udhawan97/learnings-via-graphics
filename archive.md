@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**22 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**23 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -151,6 +151,13 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 - **Check:** [sources and limitations](editions/2026-11-20-window-condensation/sources.md)
 
 ### Safety
+
+**[Why should you unplug a wet charging port instead of forcing it to charge?](editions/2026-12-02-wet-charging-port/brief.md)** · December 2, 2026 · Foundation with current Apple, Google and Samsung guidance
+
+- **Read:** [visual brief](editions/2026-12-02-wet-charging-port/brief.md) · [full guide (HTML)](editions/2026-12-02-wet-charging-port/index.html)
+- **See:** [wet-port response flow](editions/2026-12-02-wet-charging-port/assets/wet-port-flow.svg)
+- **Try:** [15-minute wet-port response card](editions/2026-12-02-wet-charging-port/wet-port-response-card.md)
+- **Check:** [sources and limitations](editions/2026-12-02-wet-charging-port/sources.md)
 
 **[What does that smoke-alarm chirp mean?](editions/2026-11-16-smoke-alarm-chirp/brief.md)** · November 16, 2026
 
