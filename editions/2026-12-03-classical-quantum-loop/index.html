@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A visual field guide to the classical–quantum computing loop">
+  <title>Why quantum computers still need classical computers — Learnings via Graphics</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#17243e;background:#f5f7fc}*{box-sizing:border-box}body{margin:0}a{color:#2155a5}a:focus-visible,summary:focus-visible,.figure:focus-visible{outline:3px solid #e17c00;outline-offset:3px}.wrap{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px)}header{background:#161d4a;color:#f8f8ff}header a{color:#c3d8ff}.eyebrow{color:#b7c8ff;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:750}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.08;max-width:21ch;margin:.5rem 0}header p{max-width:72ch;color:#e1e7ff}main{display:grid;gap:22px}section,.card{background:#fff;border:1px solid #d4dbea;border-radius:18px;padding:clamp(18px,3vw,30px)}h2{line-height:1.2;margin-top:0}h3{line-height:1.25}.kicker{color:#5541a8;font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}.figure{margin:0;background:#eef2ff;border-radius:14px;padding:14px;overflow-x:auto}.figure img{display:block;width:100%;min-width:720px;height:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.note{border-left:5px solid #28764a;background:#eaf8f0;padding:16px;border-radius:8px}.warning{border-left-color:#a86c00;background:#fff5d9}.tag{display:inline-block;border:1px solid #9aa7c4;border-radius:999px;padding:3px 11px;font-size:.84rem;margin:4px 6px 4px 0}.skip{position:absolute;left:14px;top:-80px;padding:12px;background:white;color:#17243e;z-index:10}.skip:focus{top:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d4dbea;padding:.65rem}.muted,footer{color:#4b5b77}footer{padding:26px 0;font-size:.9rem}@media(prefers-color-scheme:dark){:root{background:#0d1328;color:#edf0ff}section,.card{background:#18203d;border-color:#3c486b}a{color:#a9c8ff}.figure,.note{background:#202b51}.warning{background:#493b1d}.kicker{color:#c3b6ff}.muted,footer{color:#c3cbe3}th,td{border-color:#414e70}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to the guide</a>
+  <header><div class="wrap">
+    <nav aria-label="Reading options"><a href="brief.md">Visual brief</a> · <a href="../../archive.md">Browse topics</a> · <a href="sources.md">Evidence</a></nav>
+    <div class="eyebrow">Learnings via Graphics · Edition 2026-12-03</div>
+    <h1>Why does a quantum computer still need a classical computer?</h1>
+    <p>A QPU is a specialized stage inside a hybrid workflow. Classical processors prepare its instructions, control and read it, interpret repeated measurements, and decide what happens next.</p>
+    <span class="tag">Frontier technology / The Horizon · Quantum systems</span><span class="tag">Full guide: 9 minutes · Practice: 20 minutes</span>
+  </div></header>
+  <main class="wrap" id="main">
+    <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">Follow the handoffs around the loop</h2>
+      <figure class="figure" tabindex="0" aria-label="Scrollable classical and quantum workflow"><img src="assets/classical-quantum-loop.svg" alt="Four-step loop from classical mapping through control and quantum execution back to classical interpretation."><figcaption>This conceptual workflow separates jobs, not necessarily boxes in one room. Hardware designs place control and processing components differently. On a narrow screen, scroll horizontally to inspect the labels.</figcaption></figure>
+      <p><strong>Text equivalent:</strong> Classical software maps a problem into a circuit and compiles it for a target. An interface turns those instructions into precisely timed physical signals. The QPU applies qubit operations and measurements. Ordinary measurement outcomes return to classical software, which aggregates them, interprets the result, and may prepare another circuit.</p>
+    </section>
+    <section aria-labelledby="terms"><p class="kicker">02 · Foundations</p><h2 id="terms">Three layers, three different jobs</h2><div class="grid">
+      <div class="card"><h3>Classical application</h3><p>Defines the question, prepares circuits, schedules work, combines repeated samples, and tests a stopping rule.</p></div>
+      <div class="card"><h3>Control and readout</h3><p>Converts digital instructions into electromagnetic or optical actions and converts measurements back into ordinary bits.</p></div>
+      <div class="card"><h3>Quantum processor</h3><p>Initializes qubits, applies allowed operations, and produces measurements. Its useful role is algorithm- and hardware-specific.</p></div>
+    </div></section>
+    <section aria-labelledby="example"><p class="kicker">03 · Worked example</p><h2 id="example">A parameter search needs a feedback loop</h2>
+      <p>In an invented experiment, a classical optimizer proposes parameter A. Classical compilation converts the abstract circuit into operations supported by the selected QPU. The QPU executes 1,000 shots and returns measurement outcomes. Classical software counts those outcomes and calculates a score, then proposes parameter B. The loop continues until a stated stopping rule is met.</p>
+      <div class="note"><strong>Why repeat?</strong> One measurement produces one ordinary outcome. Many shots estimate a distribution. Repetition does not erase noise or prove the estimate is useful; the experiment still needs uncertainty and comparison checks.</div>
+    </section>
+    <section aria-labelledby="boundaries"><p class="kicker">04 · Reality check</p><h2 id="boundaries">“Hybrid” is architecture, not an advantage claim</h2>
+      <table><thead><tr><th>Claim</th><th>Evidence needed</th></tr></thead><tbody><tr><td>The QPU executed a circuit</td><td>Job record, target, circuit, shots, and returned measurements</td></tr><tr><td>The result is stable</td><td>Repeated runs, uncertainty, calibration context, and noise checks</td></tr><tr><td>The quantum method helped</td><td>A relevant metric and comparison with a strong classical method under fair conditions</td></tr></tbody></table>
+      <p class="note warning"><strong>Maturity boundary:</strong> NIST describes current quantum computers as rudimentary and error-prone. Some early advantage demonstrations have later been matched or exceeded by classical computers. The useful unit of evaluation is the complete workflow and comparison—not the QPU in isolation.</p>
+    </section>
+    <section aria-labelledby="try-heading" id="try"><p class="kicker">05 · Practice</p><h2 id="try-heading">Map a hybrid job in 20 minutes</h2>
+      <p>Open the <a href="hybrid-job-map.md">hybrid quantum-job map</a>. Assign seven tasks to the classical, quantum, or interface layer; draw the feedback arrow; and add one evidence gate before an advantage claim.</p>
+      <h3>Knowledge check</h3><ol><li>Which layer compiles an abstract circuit for a target QPU?</li><li>Why are measurements returned as classical data?</li><li>What evidence separates “ran” from “helped”?</li></ol>
+      <details><summary>Reveal answer guidance</summary><p>Classical tooling performs target-aware compilation. Measurement converts quantum state information into ordinary outcomes that classical software can store and analyze. A fair baseline, repeated results, uncertainty, hardware context, and a task-relevant metric are needed before saying the quantum method helped.</p></details>
+    </section>
+    <section aria-labelledby="references"><p class="kicker">06 · Next steps</p><h2 id="references">See the same loop at two levels</h2>
+      <p>Use <a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">NIST's beginner explainer</a> to understand qubits, measurement limits, and current maturity. Then read IBM Quantum's <a href="https://quantum.cloud.ibm.com/docs/en/guides/intro-to-patterns">four-stage development workflow</a> to see how mapping, optimization, execution, and post-processing are separated in an actual software stack. The <a href="sources.md">source ledger</a> records claim boundaries and dates.</p>
+    </section>
+  </main>
+  <footer class="wrap">Original educational diagram. Foundation guidance, not a benchmark or claim of quantum advantage.</footer>
+</body>
+</html>
