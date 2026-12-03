@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Classical and quantum computers share a four-step workflow</title>
+  <desc id="desc">A loop begins with classical mapping and compilation, crosses an interface that creates control signals, enters a quantum processor that applies gates and measures qubits, and returns ordinary measurement results to classical analysis. Classical analysis may start another run.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#173f73" stroke-width="2"/></marker>
+    <style>
+      .heading{font:700 29px system-ui,-apple-system,Segoe UI,sans-serif;fill:#132a46}.label{font:700 22px system-ui,-apple-system,Segoe UI,sans-serif;fill:#132a46}.body{font:17px system-ui,-apple-system,Segoe UI,sans-serif;fill:#263f5e}.small{font:15px system-ui,-apple-system,Segoe UI,sans-serif;fill:#38516e}.step{font:800 18px system-ui,-apple-system,Segoe UI,sans-serif;fill:#fff}.arrow{fill:none;stroke:#173f73;stroke-width:4;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="600" rx="28" fill="#f4f8fc"/>
+  <text x="480" y="54" text-anchor="middle" class="heading">One job, two kinds of processor, repeated handoffs</text>
+
+  <rect x="55" y="105" width="330" height="155" rx="24" fill="#d9eaff" stroke="#2461a3" stroke-width="3"/>
+  <circle cx="93" cy="140" r="22" fill="#2461a3"/><text x="93" y="147" text-anchor="middle" class="step">1</text>
+  <text x="128" y="147" class="label">Classical computer</text>
+  <text x="82" y="188" class="body">Map the question to a circuit</text>
+  <text x="82" y="219" class="body">Compile for the target QPU</text>
+
+  <rect x="575" y="105" width="330" height="155" rx="24" fill="#fff0c7" stroke="#a86c00" stroke-width="3"/>
+  <circle cx="613" cy="140" r="22" fill="#a86c00"/><text x="613" y="147" text-anchor="middle" class="step">2</text>
+  <text x="648" y="147" class="label">Control interface</text>
+  <text x="602" y="188" class="body">Translate gates into signals</text>
+  <text x="602" y="219" class="body">Deliver timing and readout</text>
+
+  <rect x="575" y="340" width="330" height="155" rx="24" fill="#e7ddff" stroke="#6b46a8" stroke-width="3"/>
+  <circle cx="613" cy="375" r="22" fill="#6b46a8"/><text x="613" y="382" text-anchor="middle" class="step">3</text>
+  <text x="648" y="382" class="label">Quantum processor</text>
+  <text x="602" y="423" class="body">Apply operations to qubits</text>
+  <text x="602" y="454" class="body">Measure into ordinary bits</text>
+
+  <rect x="55" y="340" width="330" height="155" rx="24" fill="#dff5e8" stroke="#28764a" stroke-width="3"/>
+  <circle cx="93" cy="375" r="22" fill="#28764a"/><text x="93" y="382" text-anchor="middle" class="step">4</text>
+  <text x="128" y="382" class="label">Classical computer</text>
+  <text x="82" y="423" class="body">Aggregate repeated results</text>
+  <text x="82" y="454" class="body">Interpret, stop, or update</text>
+
+  <path d="M390 182 H562" class="arrow"/><text x="476" y="164" text-anchor="middle" class="small">circuit instructions</text>
+  <path d="M740 266 V327" class="arrow"/><text x="757" y="302" class="small">signals</text>
+  <path d="M562 418 H398" class="arrow"/><text x="480" y="400" text-anchor="middle" class="small">measurement results</text>
+  <path d="M220 327 V273" class="arrow"/><text x="237" y="307" class="small">next run</text>
+
+  <rect x="230" y="530" width="500" height="44" rx="22" fill="#fff" stroke="#718399" stroke-width="2"/>
+  <text x="480" y="558" text-anchor="middle" class="body">Running on a QPU is evidence of execution—not proof of advantage.</text>
+</svg>

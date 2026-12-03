@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**23 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**24 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -73,6 +73,15 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 ## Frontier technology
 
 *The Horizon — chips, quantum, robotics, energy, and infrastructure; distinguish research, pilots, and deployed capability.*
+
+### Quantum systems
+
+**[Why does a quantum computer still need a classical computer?](editions/2026-12-03-classical-quantum-loop/brief.md)** · December 3, 2026 · Foundation with current NIST, IBM Quantum and Microsoft guidance
+
+- **Read:** [visual brief](editions/2026-12-03-classical-quantum-loop/brief.md) · [full guide (HTML)](editions/2026-12-03-classical-quantum-loop/index.html)
+- **See:** [classical–quantum handoff loop](editions/2026-12-03-classical-quantum-loop/assets/classical-quantum-loop.svg)
+- **Try:** [20-minute hybrid quantum-job map](editions/2026-12-03-classical-quantum-loop/hybrid-job-map.md)
+- **Check:** [sources and limitations](editions/2026-12-03-classical-quantum-loop/sources.md)
 
 ### Electric-grid infrastructure
 
