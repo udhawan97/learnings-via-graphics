@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A visual field guide to exponential backoff, jitter, and bounded retries">
+  <title>Why retries need jitter — Learnings via Graphics</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#17243e;background:#f6f8fc}*{box-sizing:border-box}body{margin:0}a{color:#1754a6}a:focus-visible,summary:focus-visible,.figure:focus-visible{outline:3px solid #e17c00;outline-offset:3px}.wrap{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px)}header{background:#102b45;color:#f8fbff}header a{color:#bfe0ff}.eyebrow{color:#9ed7ff;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:750}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.08;max-width:20ch;margin:.5rem 0}header p{max-width:72ch;color:#dcecff}main{display:grid;gap:22px}section,.card{background:#fff;border:1px solid #d4ddea;border-radius:18px;padding:clamp(18px,3vw,30px)}h2{line-height:1.2;margin-top:0}h3{line-height:1.25}.kicker{color:#1f6478;font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}.figure{margin:0;background:#eef5fb;border-radius:14px;padding:14px;overflow-x:auto}.figure img{display:block;width:100%;min-width:720px;height:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.note{border-left:5px solid #277350;background:#eaf8f0;padding:16px;border-radius:8px}.warning{border-left-color:#a56600;background:#fff4d6}.tag{display:inline-block;border:1px solid #9aaac1;border-radius:999px;padding:3px 11px;font-size:.84rem;margin:4px 6px 4px 0}.skip{position:absolute;left:14px;top:-80px;padding:12px;background:white;color:#17243e;z-index:10}.skip:focus{top:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d4ddea;padding:.65rem}.muted,footer{color:#4b5b77}footer{padding:26px 0;font-size:.9rem}@media(prefers-color-scheme:dark){:root{background:#0d1724;color:#edf5ff}section,.card{background:#17283b;border-color:#385168}a{color:#9dcaff}.figure,.note{background:#1d3549}.warning{background:#4a3a19}.kicker{color:#8ed8e8}.muted,footer{color:#c2d0df}th,td{border-color:#3d566d}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to the guide</a>
+  <header><div class="wrap">
+    <nav aria-label="Reading options"><a href="brief.md">Visual brief</a> · <a href="../../archive.md">Browse topics</a> · <a href="sources.md">Evidence</a></nav>
+    <div class="eyebrow">Learnings via Graphics · Edition 2026-12-04</div>
+    <h1>Why add randomness before retrying a failed request?</h1>
+    <p>Backoff grows the waiting window. Jitter spreads clients within that window so one shared failure is less likely to create another synchronized request spike.</p>
+    <span class="tag">Engineering / The Builder's Workbench · APIs</span><span class="tag">Full guide: 9 minutes · Practice: 20 minutes</span>
+  </div></header>
+  <main class="wrap" id="main">
+    <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">Break the shared clock</h2>
+      <figure class="figure" tabindex="0" aria-label="Scrollable comparison of fixed and randomized retry schedules"><img src="assets/retry-jitter.svg" alt="Fixed retries align three clients into repeated spikes, while jitter spreads them within growing backoff windows."><figcaption>The timelines are conceptual and use invented clients. On a narrow screen, scroll horizontally to inspect each retry window.</figcaption></figure>
+      <p><strong>Text equivalent:</strong> Three clients fail at the same time. Exact waits of 1, 2, and 4 seconds keep all three aligned, producing another burst at each retry. With jitter, every client independently selects a wait inside each growing window, so attempts are distributed across time. Random choices can still collide.</p>
+    </section>
+    <section aria-labelledby="terms"><p class="kicker">02 · Foundations</p><h2 id="terms">Permission, pacing, and budget</h2><div class="grid">
+      <div class="card"><h3>Permission</h3><p>Retry only a transient result whose operation is safe to repeat. HTTP method semantics, an idempotency key, or application state can establish that safety.</p></div>
+      <div class="card"><h3>Pacing</h3><p>Backoff increases the maximum wait. Jitter chooses a value inside the window so clients do not share the same retry instant.</p></div>
+      <div class="card"><h3>Budget</h3><p>A maximum attempt count and overall deadline stop retries from multiplying work forever. A server instruction can shorten or delay the plan.</p></div>
+    </div></section>
+    <section aria-labelledby="example"><p class="kicker">03 · Worked example</p><h2 id="example">Twelve retries: clumps or windows</h2>
+      <p>Four invented clients receive a temporary <code>503</code> at 10:00:00. Fixed cumulative delays place all four at <code>:01</code>, <code>:03</code>, and <code>:07</code>. That is twelve requests in three bursts. With full jitter, each client draws independently from 0–1, then 0–2, then 0–4 seconds. The request count is unchanged, but the timing can spread across each interval.</p>
+      <div class="note"><strong>Read the result carefully:</strong> Jitter lowers synchronization risk; it does not guarantee even spacing, success, or less delay for every client. The AWS simulation cited in the ledger demonstrates the pattern in one contention model, not a universal performance number.</div>
+    </section>
+    <section aria-labelledby="boundaries"><p class="kicker">04 · Reality check</p><h2 id="boundaries">Timing is only one gate</h2>
+      <table><thead><tr><th>Question</th><th>Why it matters</th></tr></thead><tbody><tr><td>May this result retry?</td><td>Permanent errors and invalid requests should not enter a blind loop.</td></tr><tr><td>Can the operation repeat safely?</td><td>An ambiguous timeout may hide a completed side effect.</td></tr><tr><td>How long and how many times?</td><td>Deadlines and attempt caps bound user delay and system work.</td></tr><tr><td>What did the server say?</td><td>Product contracts and signals such as <code>Retry-After</code> can change the schedule.</td></tr></tbody></table>
+      <p class="note warning"><strong>Duplicate-effect boundary:</strong> Jitter does not make “create order” safe to repeat. RFC 9110 says clients should not automatically retry non-idempotent requests without another reason to know the request is safe. Pair the schedule with the API contract and, where supported, an idempotency key.</p>
+    </section>
+    <section aria-labelledby="try-heading" id="try"><p class="kicker">05 · Practice</p><h2 id="try-heading">Draft one bounded retry policy</h2>
+      <p>Open the <a href="retry-schedule-card.md">retry schedule card</a>. Classify four outcomes, fill in the total deadline and attempt cap, then place three clients inside three growing windows.</p>
+      <h3>Knowledge check</h3><ol><li>Why can exact exponential waits remain synchronized?</li><li>What does an attempt cap control that jitter does not?</li><li>Why is a timeout different from proof that an operation failed?</li></ol>
+      <details><summary>Reveal answer guidance</summary><p>Clients that start together and use identical deterministic waits keep matching clocks. The cap bounds total attempts; jitter only changes their timing. A timeout means the client lacks a response, not necessarily that the server did no work, so the request contract or idempotency mechanism must decide whether another attempt is safe.</p></details>
+    </section>
+    <section aria-labelledby="references"><p class="kicker">06 · Next steps</p><h2 id="references">Compare pattern, product, and protocol</h2>
+      <p>Use AWS's <a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">simulation walkthrough</a> to compare clustered and jittered schedules. Then read Google Cloud Storage's <a href="https://docs.cloud.google.com/storage/docs/retry-strategy">retry strategy</a> for a concrete product policy and RFC 9110's <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">idempotent-method rule</a> for the protocol boundary. The <a href="sources.md">source ledger</a> records dates and limitations.</p>
+    </section>
+  </main>
+  <footer class="wrap">Original educational diagram. Foundation guidance, not a production retry configuration for a specific API.</footer>
+</body>
+</html>
