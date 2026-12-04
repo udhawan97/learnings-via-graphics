@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**24 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**25 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -33,6 +33,13 @@
 - **Check:** [sources and limitations](editions/2026-11-21-test-isolation/sources.md)
 
 ### APIs
+
+**[Why add randomness before retrying a failed request?](editions/2026-12-04-retry-jitter/brief.md)** · December 4, 2026 · Foundation with current AWS, Google Cloud and HTTP guidance
+
+- **Read:** [visual brief](editions/2026-12-04-retry-jitter/brief.md) · [full guide (HTML)](editions/2026-12-04-retry-jitter/index.html)
+- **See:** [fixed backoff and jittered retry schedules](editions/2026-12-04-retry-jitter/assets/retry-jitter.svg)
+- **Try:** [20-minute retry schedule card](editions/2026-12-04-retry-jitter/retry-schedule-card.md)
+- **Check:** [sources and limitations](editions/2026-12-04-retry-jitter/sources.md)
 
 **[Why can retrying one request create two orders?](editions/2026-11-17-idempotency-key/brief.md)** · November 17, 2026 · Foundation with current draft context
 

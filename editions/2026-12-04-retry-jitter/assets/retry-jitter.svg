@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Fixed backoff compared with randomized retry jitter</title>
+  <desc id="desc">Two timelines show three clients after a shared failure. Fixed delays align all clients at three retry spikes. Jitter places the same clients at different positions within three growing time windows.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#a9b7ca;stroke-width:2}.axis{stroke:#34465f;stroke-width:3}.tick{stroke:#64748b;stroke-width:2}.label{fill:#17243e;font:700 22px system-ui,sans-serif}.small{fill:#42536b;font:16px system-ui,sans-serif}.window{fill:#dbeafe;stroke:#3b6fb6;stroke-width:2}.spike{fill:#fee2e2;stroke:#b84141;stroke-width:2}.a{fill:#2457a6}.b{fill:#17805c}.c{fill:#a05a16}.white{fill:white;font:700 14px system-ui,sans-serif}.note{fill:#6b3e0f;font:700 16px system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="520" rx="24"/>
+  <text class="label" x="38" y="42">Same failure, two retry schedules</text>
+
+  <rect class="panel" x="30" y="68" width="900" height="185" rx="18"/>
+  <text class="label" x="54" y="104">Fixed backoff: clocks stay aligned</text>
+  <line class="axis" x1="70" y1="190" x2="890" y2="190"/>
+  <g class="small" text-anchor="middle"><text x="90" y="222">failure</text><text x="270" y="222">+1 s</text><text x="500" y="222">+3 s</text><text x="800" y="222">+7 s</text></g>
+  <g><line class="tick" x1="90" y1="180" x2="90" y2="200"/><line class="tick" x1="270" y1="180" x2="270" y2="200"/><line class="tick" x1="500" y1="180" x2="500" y2="200"/><line class="tick" x1="800" y1="180" x2="800" y2="200"/></g>
+  <g><rect class="spike" x="244" y="118" width="52" height="62" rx="8"/><rect class="spike" x="474" y="118" width="52" height="62" rx="8"/><rect class="spike" x="774" y="118" width="52" height="62" rx="8"/></g>
+  <g text-anchor="middle"><circle class="a" cx="258" cy="140" r="11"/><circle class="b" cx="270" cy="158" r="11"/><circle class="c" cx="282" cy="140" r="11"/><circle class="a" cx="488" cy="140" r="11"/><circle class="b" cx="500" cy="158" r="11"/><circle class="c" cx="512" cy="140" r="11"/><circle class="a" cx="788" cy="140" r="11"/><circle class="b" cx="800" cy="158" r="11"/><circle class="c" cx="812" cy="140" r="11"/></g>
+  <text class="note" x="645" y="104">three new bursts</text>
+
+  <rect class="panel" x="30" y="275" width="900" height="215" rx="18"/>
+  <text class="label" x="54" y="312">Backoff + jitter: draw a wait inside each window</text>
+  <line class="axis" x1="70" y1="435" x2="890" y2="435"/>
+  <rect class="window" x="100" y="344" width="160" height="68" rx="10"/><rect class="window" x="290" y="344" width="230" height="68" rx="10"/><rect class="window" x="550" y="344" width="330" height="68" rx="10"/>
+  <g class="small" text-anchor="middle"><text x="180" y="337">window 0–1 s</text><text x="405" y="337">window 0–2 s</text><text x="715" y="337">window 0–4 s</text></g>
+  <g><circle class="a" cx="125" cy="368" r="15"/><circle class="b" cx="180" cy="389" r="15"/><circle class="c" cx="236" cy="365" r="15"/><circle class="b" cx="318" cy="367" r="15"/><circle class="c" cx="410" cy="390" r="15"/><circle class="a" cx="488" cy="366" r="15"/><circle class="c" cx="590" cy="389" r="15"/><circle class="a" cx="704" cy="365" r="15"/><circle class="b" cx="842" cy="389" r="15"/></g>
+  <g class="white" text-anchor="middle"><text x="125" y="373">A</text><text x="180" y="394">B</text><text x="236" y="370">C</text><text x="318" y="372">B</text><text x="410" y="395">C</text><text x="488" y="371">A</text><text x="590" y="394">C</text><text x="704" y="370">A</text><text x="842" y="394">B</text></g>
+  <text class="small" x="54" y="474">Conceptual, invented schedules. Randomness reduces clustering; it does not guarantee no collisions.</text>
+</svg>
