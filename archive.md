@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**25 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**26 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -158,6 +158,13 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 - **Check:** [sources and limitations](editions/2026-11-24-road-salt-timing/sources.md)
 
 ### Home
+
+**[Why can a fan cool you without cooling the room?](editions/2026-12-05-fan-person-room/brief.md)** · December 5, 2026 · Foundation with current U.S. Department of Energy and CDC guidance
+
+- **Read:** [visual brief](editions/2026-12-05-fan-person-room/brief.md) · [full guide (HTML)](editions/2026-12-05-fan-person-room/index.html)
+- **See:** [body cooling and room-air comparison](editions/2026-12-05-fan-person-room/assets/fan-person-room.svg)
+- **Try:** [15-minute fan-use decision card](editions/2026-12-05-fan-person-room/fan-use-card.md)
+- **Check:** [sources and limitations](editions/2026-12-05-fan-person-room/sources.md)
 
 **[Why does the inside of a window fog up?](editions/2026-11-20-window-condensation/brief.md)** · November 20, 2026 · Foundation with current moisture guidance
 
