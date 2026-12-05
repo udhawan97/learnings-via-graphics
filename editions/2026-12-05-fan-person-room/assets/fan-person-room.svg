@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">The same fan produces body cooling in an occupied room and air mixing in an empty room</title>
+  <desc id="desc">A fan at the center sends airflow left toward a person and right into an empty room. On the occupied side, moisture leaves the skin and body heat falls. On the empty side, arrows loop around a closed room and no heat crosses outdoors.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#2665a8" stroke-width="2"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.panel{fill:#fff;stroke:#afbdd0;stroke-width:2}.cool{fill:#e6f4ff;stroke:#2d72b7;stroke-width:2}.warm{fill:#fff2df;stroke:#b76b1d;stroke-width:2}.line{fill:none;stroke:#2665a8;stroke-width:4;marker-end:url(#arrow)}.thin{fill:none;stroke:#62748d;stroke-width:3}.label{fill:#17243e;font:700 22px system-ui,sans-serif}.small{fill:#42536b;font:16px system-ui,sans-serif}.note{fill:#1d5f43;font:700 17px system-ui,sans-serif}.limit{fill:#8a4b0d;font:700 16px system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="540" rx="24"/>
+  <text class="label" x="36" y="42">A fan moves air; the useful outcome depends on the path</text>
+  <rect class="panel" x="28" y="68" width="438" height="424" rx="20"/>
+  <rect class="panel" x="494" y="68" width="438" height="424" rx="20"/>
+  <text class="label" x="54" y="108">Person present</text>
+  <text class="label" x="520" y="108">Empty, closed room</text>
+
+  <g transform="translate(197 145)">
+    <circle class="cool" cx="62" cy="42" r="34"/>
+    <path class="thin" d="M62 78 V180 M62 110 L12 150 M62 110 L112 150 M62 180 L24 244 M62 180 L100 244"/>
+    <path class="line" d="M-135 66 H10"/><path class="line" d="M-135 112 H0"/><path class="line" d="M-135 158 H10"/>
+    <g fill="#2d72b7"><circle cx="92" cy="92" r="6"/><circle cx="104" cy="116" r="6"/><circle cx="91" cy="141" r="6"/></g>
+    <path class="line" d="M100 92 C145 70 160 52 174 22"/>
+  </g>
+  <text class="small" x="55" y="432">Moving air carries moisture away from skin.</text>
+  <text class="note" x="55" y="464">Evaporation uses body heat → you may feel cooler</text>
+
+  <g transform="translate(555 130)">
+    <circle class="warm" cx="56" cy="118" r="46"/>
+    <path class="thin" d="M56 72 V164 M10 118 H102 M24 86 L88 150 M88 86 L24 150"/>
+    <path class="line" d="M116 82 H286 V220 H116"/>
+    <path class="line" d="M116 184 H228 V42 H116"/>
+    <rect x="0" y="0" width="322" height="262" rx="12" fill="none" stroke="#62748d" stroke-width="3"/>
+    <path d="M310 2 V260" stroke="#b76b1d" stroke-width="5" stroke-dasharray="10 9"/>
+  </g>
+  <text class="small" x="520" y="432">Air circulates; the closed boundary retains room heat.</text>
+  <text class="limit" x="520" y="464">No person + no air exchange → switch it off</text>
+  <text class="small" x="36" y="520">Conceptual comparison. A window or exhaust fan is different when it exchanges indoor air for cooler, clean outdoor air.</text>
+</svg>
