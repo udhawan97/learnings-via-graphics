@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**26 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**27 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -245,6 +245,15 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 - **See** the original illustration. [Compare simple and compound growth](editions/2026-11-15-compound-interest/assets/growth-paths.svg)
 - **Try** the [prediction and answer on GitHub](editions/2026-11-15-compound-interest/brief.md) or use the offline worksheet. [Calculate three years](editions/2026-11-15-compound-interest/index.html#try)
 - **Check** the [evidence and limitations](editions/2026-11-15-compound-interest/sources.md) and test another scenario with [Investor.gov’s compound interest calculator](https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator).
+
+### Business cash flow
+
+**[How can a business show a profit and still run out of cash?](editions/2026-12-06-profit-cash-gap/brief.md)** · December 6, 2026 · Foundation with current SEC, SBA and IRS guidance
+
+- **Read:** [visual brief](editions/2026-12-06-profit-cash-gap/brief.md) · [full guide (HTML)](editions/2026-12-06-profit-cash-gap/index.html)
+- **See:** [profit and cash timing comparison](editions/2026-12-06-profit-cash-gap/assets/profit-cash-gap.svg)
+- **Try:** [20-minute profit-and-cash timing card](editions/2026-12-06-profit-cash-gap/cash-timing-card.md)
+- **Check:** [sources and limitations](editions/2026-12-06-profit-cash-gap/sources.md)
 
 ### Small business costs
 
