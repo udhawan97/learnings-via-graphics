@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Positive profit beside a projected cash shortfall</title>
+  <desc id="desc">An invented studio earns twelve hundred dollars of revenue and incurs eight hundred dollars of expenses, producing four hundred dollars of profit. On a separate forecast timeline, five hundred dollars of starting cash falls to a projected negative three hundred when the supplier is paid, then rises to nine hundred when the customer pays next month.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#225d9f" stroke-width="2"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.panel{fill:#fff;stroke:#afbdd0;stroke-width:2}.revenue{fill:#e4f5ec;stroke:#26734d;stroke-width:2}.expense{fill:#fff0dc;stroke:#aa651f;stroke-width:2}.cash{fill:#e7f0ff;stroke:#225d9f;stroke-width:2}.short{fill:#ffe8e5;stroke:#a63d35;stroke-width:2}.line{fill:none;stroke:#225d9f;stroke-width:4;marker-end:url(#arrow)}.axis{stroke:#687991;stroke-width:3}.label{fill:#17243e;font:700 22px system-ui,sans-serif}.big{fill:#17243e;font:700 28px system-ui,sans-serif}.small{fill:#42536b;font:16px system-ui,sans-serif}.good{fill:#1c6543;font:700 19px system-ui,sans-serif}.warn{fill:#92372f;font:700 19px system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="560" rx="24"/>
+  <text class="label" x="36" y="42">Profit and cash answer different timing questions</text>
+  <rect class="panel" x="28" y="68" width="360" height="438" rx="20"/>
+  <rect class="panel" x="416" y="68" width="516" height="438" rx="20"/>
+
+  <text class="label" x="54" y="108">Profit track · this period</text>
+  <rect class="revenue" x="64" y="142" width="288" height="72" rx="12"/>
+  <text class="small" x="84" y="171">Revenue earned</text><text class="big" x="247" y="190">$1,200</text>
+  <text class="big" x="188" y="252">−</text>
+  <rect class="expense" x="64" y="276" width="288" height="72" rx="12"/>
+  <text class="small" x="84" y="305">Expenses incurred</text><text class="big" x="265" y="324">$800</text>
+  <path class="axis" d="M64 382 H352"/>
+  <text class="good" x="64" y="420">Reported profit</text><text class="big" x="264" y="420">$400</text>
+  <text class="small" x="64" y="460">The invoice can count before collection.</text>
+
+  <text class="label" x="442" y="108">Cash track · payment dates</text>
+  <path class="axis" d="M470 338 H884"/>
+  <path class="axis" d="M500 330 V346 M674 330 V346 M850 330 V346"/>
+  <path class="line" d="M500 234 L674 392 L850 168"/>
+  <circle class="cash" cx="500" cy="234" r="42"/><text class="big" x="467" y="244">$500</text>
+  <circle class="short" cx="674" cy="392" r="42"/><text class="big" x="632" y="402">−$300</text>
+  <circle class="cash" cx="850" cy="168" r="42"/><text class="big" x="817" y="178">$900</text>
+  <text class="small" x="462" y="302">Start</text>
+  <text class="small" x="615" y="464">Pay supplier now</text>
+  <text class="small" x="780" y="244">Collect next month</text>
+  <text class="warn" x="458" y="498">Positive profit does not prevent a timing shortfall</text>
+  <text class="small" x="36" y="538">Invented example. Borrowing, taxes, inventory, owner funding, asset purchases, and collection risk are excluded.</text>
+</svg>
