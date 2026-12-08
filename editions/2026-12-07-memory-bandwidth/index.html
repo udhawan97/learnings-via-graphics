@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A visual guide to compute and memory-bandwidth ceilings in AI accelerators">
+  <title>Why a faster AI chip can wait on memory — Learnings via Graphics</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#17243e;background:#f6f9fc}*{box-sizing:border-box}body{margin:0}a{color:#1856a3}a:focus-visible,summary:focus-visible,.figure:focus-visible{outline:3px solid #d97900;outline-offset:3px}.wrap{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px)}header{background:#172d4f;color:#f8fbff}header a{color:#bce2ff}.eyebrow{color:#a7e3ff;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:750}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.08;max-width:21ch;margin:.5rem 0}header p{max-width:72ch;color:#dcefff}main{display:grid;gap:22px}section,.card{background:#fff;border:1px solid #d4deea;border-radius:18px;padding:clamp(18px,3vw,30px)}h2{line-height:1.2;margin-top:0}h3{line-height:1.25}.kicker{color:#176872;font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}.figure{margin:0;background:#eef6fb;border-radius:14px;padding:14px;overflow-x:auto}.figure img{display:block;width:100%;min-width:720px;height:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.note{border-left:5px solid #28734f;background:#eaf8f0;padding:16px;border-radius:8px}.warning{border-left-color:#a56200;background:#fff3d6}.tag{display:inline-block;border:1px solid #9aabc0;border-radius:999px;padding:3px 11px;font-size:.84rem;margin:4px 6px 4px 0}.skip{position:absolute;left:14px;top:-80px;padding:12px;background:#fff;color:#17243e;z-index:10}.skip:focus{top:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d4deea;padding:.65rem}.muted,footer{color:#4b5c76}footer{padding:26px 0;font-size:.9rem}@media(prefers-color-scheme:dark){:root{background:#0d1724;color:#edf5ff}section,.card{background:#17283b;border-color:#3a5268}a{color:#9fcaff}.figure,.note{background:#1d3549}.warning{background:#4a3918}.kicker{color:#8cdce4}.muted,footer{color:#c2d0df}th,td{border-color:#3d566d}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to the guide</a>
+  <header><div class="wrap">
+    <nav aria-label="Reading options"><a href="brief.md">Visual brief</a> · <a href="../../archive.md">Browse topics</a> · <a href="sources.md">Evidence</a></nav>
+    <div class="eyebrow">Learnings via Graphics · Edition 2026-12-07</div>
+    <h1>Why can a faster AI chip still wait on memory?</h1>
+    <p>Peak arithmetic describes how quickly compute units could work when fed. Memory bandwidth describes how quickly bytes can reach them. A workload must satisfy both paths.</p>
+    <span class="tag">Frontier technology / The Horizon · AI accelerator memory</span><span class="tag">Full guide: 8 minutes · Practice: 20 minutes</span>
+  </div></header>
+  <main class="wrap" id="main">
+    <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">Compare the math path with the byte path</h2>
+      <figure class="figure" tabindex="0" aria-label="Scrollable comparison of compute time and memory-transfer time"><img src="assets/memory-roofline.svg" alt="An invented workload needs three milliseconds of arithmetic but eight milliseconds to move twenty-four gigabytes through a three-terabyte-per-second memory path."><figcaption>The slower ideal path sets the perfect-overlap lower bound.</figcaption></figure>
+      <p><strong>Text equivalent:</strong> One invented step moves 24 GB through a 3 TB/s external-memory path, giving an ideal 8 ms transfer floor. The arithmetic takes 3 ms. Even if transfer and compute overlap perfectly, the step cannot finish before the slower 8 ms path. This is a ceiling estimate using peak inputs, not a measurement.</p>
+    </section>
+    <section aria-labelledby="terms"><p class="kicker">02 · Foundations</p><h2 id="terms">Name the two resources</h2><div class="grid">
+      <div class="card"><h3>Compute throughput</h3><p>Useful arithmetic per second. Peak figures assume the right data types, enough parallel work, and well-fed compute units.</p></div>
+      <div class="card"><h3>Memory bandwidth</h3><p>Bytes transferred per second along a named path, such as high-bandwidth memory to the accelerator. Capacity answers a different question.</p></div>
+      <div class="card"><h3>Arithmetic intensity</h3><p>Useful operations per byte moved. Reusing fetched data can raise intensity without increasing external traffic proportionally.</p></div>
+    </div></section>
+    <section aria-labelledby="example"><p class="kicker">03 · Worked example</p><h2 id="example">Calculate before naming the bottleneck</h2>
+      <p>At 3,000 GB/s, moving 24 GB has an ideal floor of 0.008 seconds. A separate compute estimate is 0.003 seconds. With perfect overlap, use the larger value: 8 ms. Without overlap, the two paths may add; with cache reuse, fewer than 24 GB may cross external memory.</p>
+      <div class="note"><strong>Evidence labels matter:</strong> “3 TB/s peak” and “24 GB assumed” produce an ideal estimate. Replace both with profiler measurements before claiming an observed bottleneck.</div>
+    </section>
+    <section aria-labelledby="levers"><p class="kicker">04 · Design levers</p><h2 id="levers">Change bytes or useful work per byte</h2>
+      <table><thead><tr><th>Lever</th><th>What it may change</th><th>Boundary</th></tr></thead><tbody>
+        <tr><td>Reuse and batching</td><td>More useful work per fetched block</td><td>Requires cache capacity and compatible requests</td></tr>
+        <tr><td>Lower precision or compression</td><td>Fewer external bytes</td><td>May affect accuracy or add conversion work</td></tr>
+        <tr><td>Kernel fusion and layout</td><td>Fewer intermediate reads/writes</td><td>Software and shapes determine the benefit</td></tr>
+        <tr><td>More bandwidth</td><td>Shorter byte-transfer floor</td><td>Other paths, synchronization, or compute may become limiting</td></tr>
+      </tbody></table>
+    </section>
+    <section aria-labelledby="limits"><p class="kicker">05 · Reality check</p><h2 id="limits">A roofline is a bound, not a benchmark</h2>
+      <p>Different cache levels have different bandwidths. Host-to-device and device-to-device links are separate paths. Sparse or scattered access may deliver less than a sequential peak. Several kernels can have different constraints inside one model.</p>
+      <p class="note warning"><strong>Boundary:</strong> Product specifications, utilization percentages, or one ideal calculation do not prove delivered latency, throughput, energy use, cost, or model quality. Measure the actual workload before making an architecture or purchasing decision.</p>
+    </section>
+    <section aria-labelledby="try-heading"><p class="kicker">06 · Practice</p><h2 id="try-heading">Build one falsifiable estimate</h2>
+      <p>Open the <a href="memory-bound-card.md">memory-bound estimate card</a>. Keep units consistent, calculate both ideal floors, and label every input peak, measured, or assumed. Then change one reuse or precision assumption.</p>
+      <h3>Knowledge check</h3><ol><li>What does arithmetic intensity compare?</li><li>Why is max(memory time, compute time) used for perfect overlap?</li><li>What measurement could disprove the estimate?</li></ol>
+      <details><summary>Reveal answer guidance</summary><p>Intensity is useful operations per byte moved. Overlapped work still waits for its slower path. A profiler showing fewer external bytes, lower effective bandwidth, or a longer compute path can overturn the first estimate.</p></details>
+    </section>
+    <section aria-labelledby="references"><p class="kicker">07 · Next steps</p><h2 id="references">Read the model, then inspect one architecture</h2>
+      <p>Berkeley Lab’s <a href="https://amcr.lbl.gov/departments/computer-science-department/ppan/roofline-performance-model/">Roofline explainer</a> introduces the two ceilings. NVIDIA’s <a href="https://docs.nvidia.com/cuda/hopper-tuning-guide/">Hopper Tuning Guide</a> shows how a vendor documents HBM, cache, and interconnect separately. The <a href="sources.md">source ledger</a> maps each claim and its limits.</p>
+    </section>
+  </main>
+  <footer class="wrap">Original educational diagram and invented estimate. Not a benchmark or hardware purchasing recommendation.</footer>
+</body>
+</html>
