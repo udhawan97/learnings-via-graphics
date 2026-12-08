@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**27 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**28 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -80,6 +80,15 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 ## Frontier technology
 
 *The Horizon — chips, quantum, robotics, energy, and infrastructure; distinguish research, pilots, and deployed capability.*
+
+### AI accelerator memory
+
+**[Why can a faster AI chip still wait on memory?](editions/2026-12-07-memory-bandwidth/brief.md)** · December 7, 2026 · Foundation with current Berkeley Lab, NVIDIA and AMD guidance
+
+- **Read:** [visual brief](editions/2026-12-07-memory-bandwidth/brief.md) · [full guide (HTML)](editions/2026-12-07-memory-bandwidth/index.html)
+- **See:** [compute and memory ceiling comparison](editions/2026-12-07-memory-bandwidth/assets/memory-roofline.svg)
+- **Try:** [20-minute memory-bound estimate card](editions/2026-12-07-memory-bandwidth/memory-bound-card.md)
+- **Check:** [sources and limitations](editions/2026-12-07-memory-bandwidth/sources.md)
 
 ### Quantum systems
 
