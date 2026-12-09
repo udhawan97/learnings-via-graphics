@@ -193,4 +193,3 @@ if __name__ == "__main__":
         sys.exit(check(base_sha, head_sha, args.exception))
     except (subprocess.CalledProcessError, ValueError) as error:
         sys.exit(f"Coverage check could not validate the proposal: {error}")
-
