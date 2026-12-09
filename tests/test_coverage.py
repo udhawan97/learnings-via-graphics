@@ -131,6 +131,28 @@ class CoverageCheck(unittest.TestCase):
         self.assertIn("cannot be removed",
                       self.check("--exception", "Documented maintenance", expected=1))
 
+    def test_published_issue_cannot_be_deleted_with_an_exception(self):
+        self.add_edition("hills", "Everyday life", "Map reading")
+        issue = ("## Engineering · Files\n[Files](../editions/original/brief.md)\n"
+                 "## Everyday life · Hills\n[Map](../editions/hills/brief.md)\n")
+        path = self.root / "issues/2026-11-15.md"
+        self.write(path.relative_to(self.root), issue)
+        self.commit("Publish mixed issue")
+        path.unlink()
+        self.git("add", "-u")
+        result = self.check("--exception", "Documented maintenance", expected=1)
+        self.assertIn("Published issue issues/2026-11-15.md cannot be removed", result)
+
+    def test_published_issue_cannot_be_renamed(self):
+        self.add_edition("hills", "Everyday life", "Map reading")
+        issue = ("## Engineering · Files\n[Files](../editions/original/brief.md)\n"
+                 "## Everyday life · Hills\n[Map](../editions/hills/brief.md)\n")
+        self.write("issues/2026-11-15.md", issue)
+        self.commit("Publish mixed issue")
+        self.git("mv", "issues/2026-11-15.md", "issues/2026-11-22.md")
+        result = self.check(expected=1)
+        self.assertIn("Published issue issues/2026-11-15.md cannot be removed", result)
+
     def test_same_edition_cannot_be_indexed_twice_under_one_topic(self):
         with (self.root / "archive.md").open("a", encoding="utf-8") as index:
             index.write("\n**[Duplicate](editions/original/brief.md)**\n")
@@ -161,3 +183,4 @@ class CoverageCheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

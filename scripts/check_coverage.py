@@ -99,7 +99,13 @@ def featured_stories(ref, path, records=None):
 
 def check_issues(base, head, compare, records):
     previous = set(git("ls-tree", "-r", "--name-only", base, "--", "issues").splitlines())
-    changed = git("diff", "--diff-filter=ACMT", "--name-only", *compare, "--", "issues").splitlines()
+    changed = git("diff", "--no-renames", "--diff-filter=ACMT", "--name-only",
+                  *compare, "--", "issues").splitlines()
+    deleted = set(git("diff", "--no-renames", "--diff-filter=D", "--name-only",
+                      *compare, "--", "issues").splitlines())
+    for path in sorted(deleted & previous):
+        if path.endswith(".md"):
+            raise ValueError(f"Published issue {path} cannot be removed")
     issues = {path for path in previous.union(changed) if path.endswith(".md")}
     reprints = []
     for path in sorted(set(changed) & issues):
@@ -187,3 +193,4 @@ if __name__ == "__main__":
         sys.exit(check(base_sha, head_sha, args.exception))
     except (subprocess.CalledProcessError, ValueError) as error:
         sys.exit(f"Coverage check could not validate the proposal: {error}")
+
