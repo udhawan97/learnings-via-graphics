@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="An illustrated guide to separating a credit-card statement snapshot from later account activity">
+  <title>Statement snapshot versus live balance — Learnings via Graphics</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;color:#17233b;background:#f5f7fb}
+    *{box-sizing:border-box}body{margin:0}a{color:#1855a5}a:focus-visible,summary:focus-visible{outline:3px solid #e49a00;outline-offset:3px}
+    .wrap{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px)}header{background:#13213a;color:#f8fafc}header a{color:#b9dcff}
+    .eyebrow{text-transform:uppercase;letter-spacing:.14em;color:#a8d8ff;font-weight:750}.takeaway,.card,.warning{border-radius:18px;padding:20px;margin:24px 0}
+    .takeaway{background:#e7f0ff;border-left:6px solid #3560b5}.card{background:#fff;border:1px solid #ccd6e6}.warning{background:#fff1d4;border-left:6px solid #a86b00}
+    h1{font-size:clamp(2.1rem,6vw,4.6rem);line-height:1.05;max-width:18ch}h2{margin-top:2.4rem}h3{margin-top:1.7rem}
+    figure{margin:28px 0}.diagram{display:block;width:min(100%,720px);height:auto;margin:auto;border:1px solid #c9d4e8;border-radius:20px;background:#f7f9fd}
+    figcaption{max-width:75ch;margin:12px auto;color:#45526b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #bdc9dc;padding:10px;text-align:left;vertical-align:top}th{background:#e7eef9}
+    code{background:#e9eef7;padding:.15em .35em;border-radius:5px}details{border:1px solid #c4cee0;border-radius:12px;padding:12px 16px;margin:14px 0}summary{cursor:pointer;font-weight:750}
+    footer{border-top:1px solid #cbd5e1;margin-top:48px;padding-top:24px;color:#4a566d}@media(prefers-color-scheme:dark){:root{color:#e7edf7;background:#0d1423}header{background:#09101d}.card{background:#131d30;border-color:#39465c}.takeaway{background:#13284a}.warning{background:#3a2b10}.diagram{border-color:#44526b}a{color:#91c6ff}th{background:#1c2a42}th,td,details{border-color:#48566c}code{background:#202c42}figcaption,footer{color:#b9c4d7}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <p class="eyebrow">Work &amp; money · Financial literacy</p>
+    <h1>Why can a paid statement leave a balance?</h1>
+    <p>A closing-date snapshot and a changing account tally answer different questions.</p>
+    <p><a href="brief.md">4-minute visual brief</a> · <a href="sources.md">evidence</a> · <a href="balance-map-card.md">practice card</a></p>
+  </div></header>
+
+  <main class="wrap">
+    <section aria-labelledby="answer">
+      <h2 id="answer">Start with the answer</h2>
+      <div class="takeaway"><strong>The statement is a snapshot.</strong> Activity can post after its closing date. Paying the statement’s new balance can therefore leave later purchases in an app’s live tally. The actual statement and card agreement control due dates, interest, grace periods and transaction treatment.</div>
+    </section>
+
+    <section aria-labelledby="terms">
+      <h2 id="terms">Name the three numbers</h2>
+      <div class="grid">
+        <article class="card"><h3>Statement or new balance</h3><p>The amount outstanding on the billing-cycle closing date. Regulation Z requires that closing date and new balance on the periodic statement.</p></article>
+        <article class="card"><h3>Minimum payment</h3><p>The least amount shown as due by the statement’s due date. Paying it addresses the minimum obligation, not the full snapshot.</p></article>
+        <article class="card"><h3>Live or current balance</h3><p>An issuer-app label for a changing account tally. Posted purchases, payments, credits, fees and interest after closing can change it; pending-item handling varies.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="mechanism">
+      <h2 id="mechanism">See the mechanism</h2>
+      <figure>
+        <a href="assets/statement-snapshot.svg"><img class="diagram" src="assets/statement-snapshot.svg" alt="Invented timeline: a statement closes at 640 dollars; a later 120-dollar purchase raises the live tally to 760 dollars; a 640-dollar payment then leaves 120 dollars of later activity."></a>
+        <figcaption>The $120 result is not a finance calculation. It is a bookkeeping explanation using posted activity only. Open the image for its native-size labels and caveat.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="example">
+      <h2 id="example">Work the invented example</h2>
+      <table>
+        <thead><tr><th>When</th><th>Posted event</th><th>Statement snapshot</th><th>Explanatory live tally</th></tr></thead>
+        <tbody>
+          <tr><td>Jan 31</td><td>Cycle closes</td><td>$640</td><td>$640</td></tr>
+          <tr><td>Feb 2</td><td>New purchase +$120</td><td>Still $640</td><td>$760</td></tr>
+          <tr><td>Feb 20</td><td>Payment −$640</td><td>Matched by payment</td><td>$120</td></tr>
+        </tbody>
+      </table>
+      <p>The statement does not rewrite itself when later activity posts. The payment and the post-closing purchase can both be correct, leaving a nonzero live tally.</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">Reconcile without guessing</h2>
+      <ol>
+        <li>Copy the statement closing date and new balance.</li>
+        <li>Confirm the payment amount, date and posted status.</li>
+        <li>List posted charges, credits, fees, interest and refunds after closing.</li>
+        <li>Calculate <code>snapshot + later charges − later payments/credits</code>.</li>
+        <li>Investigate any difference instead of assuming the statement was underpaid.</li>
+      </ol>
+      <p><a href="balance-map-card.md">Use the 15–20 minute balance-map card</a>. Start with invented figures. Keep real account numbers, addresses, barcodes and transaction identifiers private.</p>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">Know where the model stops</h2>
+      <div class="warning">
+        <ul>
+          <li><strong>Pending is not posted.</strong> Authorizations can change or disappear, and issuer displays differ.</li>
+          <li><strong>A live tally is not a payoff quote.</strong> Interest, fees or processing activity may not be captured by a simple map.</li>
+          <li><strong>Grace periods are conditional.</strong> Issuers need not offer one; account history and transaction type matter.</li>
+          <li><strong>Cash advances differ.</strong> They generally begin accruing interest from the transaction date.</li>
+          <li><strong>Minimum is not full.</strong> Paying the minimum on time is different from paying the statement snapshot in full.</li>
+        </ul>
+      </div>
+      <p><a href="https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/">Open CFPB’s credit-card key terms</a> for a short official explanation of grace periods, daily periodic rates and interest—not for a personalized payoff amount.</p>
+    </section>
+
+    <section aria-labelledby="practice">
+      <h2 id="practice">Try it in 15–20 minutes</h2>
+      <ol>
+        <li>Use the card’s invented $640, $120 and $640 example; reproduce the $120 result.</li>
+        <li>Add an invented $30 refund after closing. Decide whether it is pending or posted before using it.</li>
+        <li>Write one sentence explaining why the statement snapshot does not change.</li>
+        <li>Optionally repeat privately with a redacted statement. Do not upload confidential financial data.</li>
+      </ol>
+      <p><strong>Observable finish:</strong> you can point to the closing-date snapshot, classify each later movement, and explain any difference without calling a pending item posted.</p>
+    </section>
+
+    <section aria-labelledby="check">
+      <h2 id="check">Check your model</h2>
+      <details><summary>1. A statement closes at $500; a $75 purchase posts later; then a $500 payment posts. What is the simple tally?</summary><p><strong>$75.</strong> The payment matches the snapshot and the later purchase remains.</p></details>
+      <details><summary>2. Should a pending $40 restaurant authorization automatically be added as posted activity?</summary><p><strong>No.</strong> Keep it separate until its status and final amount are known.</p></details>
+      <details><summary>3. Does paying a statement balance always guarantee zero interest?</summary><p><strong>No universal guarantee.</strong> Grace-period availability, prior balances, transaction type and the card agreement matter. Cash advances commonly receive different treatment.</p></details>
+    </section>
+
+    <footer>
+      <p><a href="../../archive.md">Resource index</a> · <a href="brief.md">Visual brief</a> · <a href="sources.md">Claim ledger</a></p>
+      <p>Educational material, not individualized financial or legal advice. Verify your own statement and cardholder agreement.</p>
+    </footer>
+  </main>
+</body>
+</html>

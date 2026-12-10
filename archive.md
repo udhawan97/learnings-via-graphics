@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**28 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**29 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -247,6 +247,13 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 - **Check:** [sources and limitations](editions/2026-11-23-read-a-pay-stub/sources.md)
 
 ### Financial literacy
+
+**[Why can you pay a credit-card statement in full and still see a balance?](editions/2026-12-09-statement-balance/brief.md)** · December 9, 2026 · Foundation with current CFPB guidance and Regulation Z
+
+- **Read:** [visual brief](editions/2026-12-09-statement-balance/brief.md) · [full guide (HTML)](editions/2026-12-09-statement-balance/index.html)
+- **See:** [statement snapshot versus live tally](editions/2026-12-09-statement-balance/assets/statement-snapshot.svg)
+- **Try:** [15–20 minute balance-map card](editions/2026-12-09-statement-balance/balance-map-card.md)
+- **Check:** [sources and limitations](editions/2026-12-09-statement-balance/sources.md)
 
 **[Where does interest on interest come from?](editions/2026-11-15-compound-interest/brief.md)** · November 15, 2026
 
