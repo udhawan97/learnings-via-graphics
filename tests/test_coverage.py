@@ -159,6 +159,20 @@ class CoverageCheck(unittest.TestCase):
         self.git("add", ".")
         self.assertIn("indexed more than once", self.check(expected=1))
 
+    def test_archive_resource_link_must_exist(self):
+        with (self.root / "archive.md").open("a", encoding="utf-8") as index:
+            index.write("\n- **Try:** [missing card](editions/original/missing-card.md)\n")
+        self.git("add", ".")
+        self.assertIn("archive.md links to missing file editions/original/missing-card.md",
+                      self.check(expected=1))
+
+    def test_archive_resource_link_accepts_staged_file_and_fragment(self):
+        self.write("editions/original/card.md", "# Exercise\n")
+        with (self.root / "archive.md").open("a", encoding="utf-8") as index:
+            index.write("\n- **Try:** [exercise](editions/original/card.md#step-one)\n")
+        self.git("add", ".")
+        self.check("--exception", "The published exercise needs its missing card.")
+
     def test_renaming_the_question_under_the_same_recent_topic_does_not_rotate_it(self):
         self.add_edition("same", "Engineering", "Files")
         self.git("add", ".")

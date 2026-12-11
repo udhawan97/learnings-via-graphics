@@ -10,6 +10,7 @@ import sys
 
 DESKS = ("Engineering", "Frontier technology", "Everyday life", "Work & money")
 BRIEF = re.compile(r"\]\((?:\.\./)?editions/([^/)]+)/brief\.md(?:#[^)]*)?\)")
+EDITION_LINK = re.compile(r"\]\((editions/(?!_template/)[^)#]+)(?:#[^)]*)?\)")
 ISSUE = re.compile(r"issues/(\d{4}-\d{2}-\d{2})\.md")
 WINDOW = 4
 
@@ -42,6 +43,14 @@ def archive(ref):
                     raise ValueError(f"{slug} is indexed more than once")
                 records[slug] = home
     return records
+
+
+def check_archive_links(ref):
+    for path in sorted(set(EDITION_LINK.findall(read_file(ref, "archive.md")))):
+        probe = subprocess.run(["git", "cat-file", "-e", f"{ref}:{path}"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if probe.returncode:
+            raise ValueError(f"archive.md links to missing file {path}")
 
 
 def edition(path):
@@ -131,6 +140,7 @@ def check_issues(base, head, compare, records):
 
 def check(base, head, reason):
     before, after = archive(base), archive(head)
+    check_archive_links(head)
     counts = Counter(desk for desk, _ in before.values())
     fewest = min(counts[desk] for desk in DESKS)
     light = {desk for desk in DESKS if counts[desk] == fewest}
