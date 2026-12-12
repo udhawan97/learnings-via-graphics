@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A visual field guide to liveness, readiness, and safer health-check actions">
+  <title>Alive versus ready health checks — Learnings via Graphics</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#17243e;background:#f6f8fc}*{box-sizing:border-box}body{margin:0}a{color:#1754a6}a:focus-visible,summary:focus-visible,.figure:focus-visible{outline:3px solid #d97706;outline-offset:3px}.wrap{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px)}header{background:#102b45;color:#f8fbff}header a{color:#bfe0ff}.eyebrow{color:#9ed7ff;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:750}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.08;max-width:20ch;margin:.5rem 0}header p{max-width:72ch;color:#dcecff}main{display:grid;gap:22px}section,.card{background:#fff;border:1px solid #d4ddea;border-radius:18px;padding:clamp(18px,3vw,30px)}h2{line-height:1.2;margin-top:0}h3{line-height:1.25}.kicker{color:#1f6478;font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}.figure{margin:0;background:#eef5fb;border-radius:14px;padding:14px;overflow-x:auto}.figure img{display:block;width:100%;min-width:720px;height:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.note{border-left:5px solid #277350;background:#eaf8f0;padding:16px;border-radius:8px}.warning{border-left-color:#a56600;background:#fff4d6}.tag{display:inline-block;border:1px solid #9aaac1;border-radius:999px;padding:3px 11px;font-size:.84rem;margin:4px 6px 4px 0}.skip{position:absolute;left:14px;top:-80px;padding:12px;background:white;color:#17243e;z-index:10}.skip:focus{top:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d4ddea;padding:.65rem}.muted,footer{color:#4b5b77}footer{padding:26px 0;font-size:.9rem}@media(prefers-color-scheme:dark){:root{background:#0d1724;color:#edf5ff}section,.card{background:#17283b;border-color:#385168}a{color:#9dcaff}.figure,.note{background:#1d3549}.warning{background:#4a3a19}.kicker{color:#8ed8e8}.muted,footer{color:#c2d0df}th,td{border-color:#3d566d}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to the guide</a>
+  <header><div class="wrap">
+    <nav aria-label="Reading options"><a href="brief.md">Visual brief</a> · <a href="../../archive.md">Browse topics</a> · <a href="sources.md">Evidence</a></nav>
+    <div class="eyebrow">Learnings via Graphics · Edition 2026-12-12</div>
+    <h1>Why can a server be alive but not ready for traffic?</h1>
+    <p>Liveness and readiness are different controller decisions: restart a process that cannot recover, or temporarily stop routing new work to an instance that can.</p>
+    <span class="tag">Engineering / The Builder's Workbench · Cloud</span><span class="tag">Full guide: 9 minutes · Practice: 20 minutes</span>
+  </div></header>
+  <main class="wrap" id="main">
+    <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">Start with the controller action</h2>
+      <figure class="figure" tabindex="0" aria-label="Scrollable comparison of liveness and readiness controller decisions"><img src="assets/alive-ready.svg" alt="A failed liveness check restarts a stuck process; a failed readiness check withholds new traffic while the instance keeps running and is rechecked."><figcaption>The flow is conceptual. On a narrow screen, scroll horizontally to inspect both decisions at the diagram's 720-pixel minimum width.</figcaption></figure>
+      <p><strong>Text equivalent:</strong> Liveness asks whether an instance can still make progress. Failure leads toward restart only when restart is a useful recovery. Readiness asks whether an instance can serve new traffic now. Failure removes it from eligible routing while it keeps running; later successes can restore eligibility.</p>
+    </section>
+    <section aria-labelledby="terms"><p class="kicker">02 · Foundations</p><h2 id="terms">Three checks, three time horizons</h2><div class="grid">
+      <div class="card"><h3>Startup</h3><p>Has initialization finished? A distinct startup allowance prevents a slow-starting process from being judged by liveness too early.</p></div>
+      <div class="card"><h3>Liveness</h3><p>Can this instance make progress? Repeated failure can restart it. Keep the signal local enough that restart can plausibly help.</p></div>
+      <div class="card"><h3>Readiness</h3><p>Can this instance accept new traffic now? Failure can remove it from routing without discarding progress or local state.</p></div>
+    </div></section>
+    <section aria-labelledby="example"><p class="kicker">03 · Worked example</p><h2 id="example">Alive process, warming cache</h2>
+      <p>Three invented replicas serve a product catalog. Replica B starts its HTTP process, then warms a required local cache. Its liveness signal passes because the process is responsive and progressing. Its readiness signal fails until the cache is usable, so the router sends new requests only to A and C. Under an invented two-success threshold, B re-enters rotation after two passing checks. Restarting B would throw away the warming work and begin again.</p>
+      <div class="note"><strong>Observable result:</strong> While B is not ready, its process remains up, its initialization logs advance, and the routing layer excludes it. When readiness recovers, routing eligibility returns without a restart event.</div>
+    </section>
+    <section aria-labelledby="boundaries"><p class="kicker">04 · Reality check</p><h2 id="boundaries">A probe can amplify the failure it observes</h2>
+      <table><thead><tr><th>Design question</th><th>Failure to avoid</th></tr></thead><tbody><tr><td>Can restart repair this condition?</td><td>A remote database outage in liveness can restart every healthy process without fixing the database.</td></tr><tr><td>Must this dependency work for every request?</td><td>An optional service in readiness can unnecessarily remove an otherwise useful replica.</td></tr><tr><td>What if all replicas fail together?</td><td>A shared dependency can make every target leave rotation, turning a partial failure into a total one.</td></tr><tr><td>How many failures and successes count?</td><td>Thresholds that are too sensitive can flap; thresholds that are too slow extend exposure.</td></tr></tbody></table>
+      <p class="note warning"><strong>Platform boundary:</strong> “Unready” does not imply one universal network result. Kubernetes, cloud load balancers, and application gateways have different routing, threshold, draining, and all-target-failure behavior. Test the actual controller contract.</p>
+    </section>
+    <section aria-labelledby="try-heading" id="try"><p class="kicker">05 · Practice</p><h2 id="try-heading">Draft one action-first probe plan</h2>
+      <p>Open the <a href="probe-decision-card.md">probe decision card</a>. Classify four failures, then map startup, liveness, and readiness to a signal, threshold, recovery path, and observable controller action.</p>
+      <h3>Knowledge check</h3><ol><li>Why is “the process exists” weaker than readiness?</li><li>Why should liveness avoid a shared remote dependency?</li><li>What must you inspect before assuming all-unready means no traffic?</li></ol>
+      <details><summary>Reveal answer guidance</summary><p>A process can exist while initialization or a required serving path is unavailable. A remote-dependency liveness failure can restart every instance without repairing that dependency. All-target behavior belongs to the specific router or platform contract, so verify its documented and tested fail-open or fail-closed behavior.</p></details>
+    </section>
+    <section aria-labelledby="references"><p class="kicker">06 · Next steps</p><h2 id="references">Read the action attached to each failure</h2>
+      <p>Use Kubernetes' <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">probe concepts</a> to compare startup, liveness, and readiness. Then read AWS's <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/ha-resiliency-amazon-eks-apps/probes-checks.html">probe guidance</a> for dependency and cascading-failure cautions. The <a href="sources.md">source ledger</a> separates platform behavior from invented examples.</p>
+    </section>
+  </main>
+  <footer class="wrap">Original educational diagram. Foundation guidance, not a production health-check configuration for a specific workload.</footer>
+</body>
+</html>
