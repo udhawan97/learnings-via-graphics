@@ -59,7 +59,14 @@ def retrieve(question: object, allowed_ids: set[str], *, min_overlap: int = 2):
         return None
     if ranked[0][0] / len(terms) < MIN_QUERY_COVERAGE:
         return None
-    if len(ranked) > 1 and ranked[0][0] == ranked[1][0]:
+    multi_part = type(question) is str and bool(
+        re.search(r"\b(?:and|also|plus)\b", question.lower())
+    )
+    if len(ranked) > 1 and (
+        ranked[0][0] == ranked[1][0]
+        or (multi_part and ranked[1][0] >= min_overlap)
+    ):
+        # One returned passage must not stand in for a multi-document answer.
         return None
     return ranked[0][1]
 
