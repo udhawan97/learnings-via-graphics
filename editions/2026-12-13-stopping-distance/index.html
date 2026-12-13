@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A visual field guide to reaction distance, braking distance, speed, and stopping margin">
+  <title>Speed and stopping distance — Learnings via Graphics</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#17243e;background:#f6f8fc}*{box-sizing:border-box}body{margin:0}a{color:#1754a6}a:focus-visible,summary:focus-visible,.figure:focus-visible{outline:3px solid #d97706;outline-offset:3px}.wrap{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px)}header{background:#17324d;color:#f8fbff}header a{color:#bfe0ff}.eyebrow{color:#a9d8f5;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:750}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.08;max-width:20ch;margin:.5rem 0}header p{max-width:72ch;color:#e2edf7}main{display:grid;gap:22px}section,.card{background:#fff;border:1px solid #d4ddea;border-radius:18px;padding:clamp(18px,3vw,30px)}h2{line-height:1.2;margin-top:0}h3{line-height:1.25}.kicker{color:#2f6690;font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}.figure{margin:0;background:#eef5fb;border-radius:14px;padding:14px;overflow-x:auto}.figure img{display:block;width:100%;min-width:720px;height:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.note{border-left:5px solid #2f6690;background:#eaf3fb;padding:16px;border-radius:8px}.warning{border-left-color:#b85c2d;background:#fff0e5}.tag{display:inline-block;border:1px solid #9aaac1;border-radius:999px;padding:3px 11px;font-size:.84rem;margin:4px 6px 4px 0}.skip{position:absolute;left:14px;top:-80px;padding:12px;background:white;color:#17243e;z-index:10}.skip:focus{top:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d4ddea;padding:.65rem}.muted,footer{color:#4b5b77}footer{padding:26px 0;font-size:.9rem}@media(prefers-color-scheme:dark){:root{background:#0d1724;color:#edf5ff}section,.card{background:#17283b;border-color:#385168}a{color:#9dcaff}.figure,.note{background:#1d3549}.warning{background:#4a2d1f}.kicker{color:#9fd1ee}.muted,footer{color:#c2d0df}th,td{border-color:#3d566d}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to the guide</a>
+  <header><div class="wrap">
+    <nav aria-label="Reading options"><a href="brief.md">Visual brief</a> · <a href="../../archive.md">Browse topics</a> · <a href="sources.md">Evidence</a></nav>
+    <div class="eyebrow">Learnings via Graphics · Edition 2026-12-13</div>
+    <h1>Why can twice the speed need much more than twice the stopping room?</h1>
+    <p>Stopping distance combines the ground covered before braking begins with the ground needed to slow the vehicle after braking starts.</p>
+    <span class="tag">Everyday life / Dad's Field Notes · Road safety</span><span class="tag">Full guide: 8 minutes · Practice: 15–20 minutes</span>
+  </div></header>
+  <main class="wrap" id="main">
+    <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">One stop, two distance rules</h2>
+      <figure class="figure" tabindex="0" aria-label="Scrollable comparison of reaction and braking distance at 30 and 60 miles per hour"><img src="assets/stopping-distance.svg" alt="At 30 miles per hour, reaction and braking distances total 106 feet. At 60 miles per hour, they total 292 feet; the reaction part doubles and the braking part quadruples."><figcaption>Values come from a NHTSA training example with fixed assumptions. On a narrow screen, scroll horizontally to inspect the diagram at its 720-pixel minimum width.</figcaption></figure>
+      <p><strong>Text equivalent:</strong> At 30 mph the example assigns 66 feet to seeing and reacting, then 40 feet to braking. At 60 mph those parts are 132 and 160 feet. The reaction part doubles; the braking part becomes four times as long; the total rises from 106 to 292 feet.</p>
+    </section>
+    <section aria-labelledby="terms"><p class="kicker">02 · Foundations</p><h2 id="terms">What each phase means</h2><div class="grid">
+      <div class="card"><h3>Perception + reaction</h3><p>You see a hazard, recognize it, decide what to do, move your foot, and begin the maneuver. If the time stays fixed, distance grows in direct proportion to speed.</p></div>
+      <div class="card"><h3>Braking</h3><p>The vehicle sheds motion after braking starts. In FHWA's level-road design model, braking distance is proportional to speed squared when deceleration stays fixed.</p></div>
+      <div class="card"><h3>Stopping sight distance</h3><p>Road designers combine both distances so a driver can see an object, react, and stop. Design assumptions are a safety model, not a promise for one driver or car.</p></div>
+    </div></section>
+    <section aria-labelledby="example"><p class="kicker">03 · Worked example</p><h2 id="example">A stopped queue appears ahead</h2>
+      <p>An invented driver sees a queue. Under the NHTSA teaching assumptions, the 30 mph path totals 106 feet. At 60 mph, the reaction part adds 66 feet, while the braking part adds 120 feet, for a 292-foot total. Doubling speed adds 186 feet.</p>
+      <div class="note"><strong>Observable result:</strong> <code>292 ÷ 106 ≈ 2.75</code>. The total is between the reaction multiplier of 2 and the braking multiplier of 4 because it adds one term of each kind.</div>
+    </section>
+    <section aria-labelledby="boundaries"><p class="kicker">04 · Reality check</p><h2 id="boundaries">The equation does not know today's road</h2>
+      <table><thead><tr><th>Factor</th><th>What can change</th></tr></thead><tbody><tr><td>Visibility and attention</td><td>The hazard may be noticed later; reaction time is not fixed across people and situations.</td></tr><tr><td>Tires, surface, and weather</td><td>Available tire-pavement grip changes, especially with water, ice, debris, or worn tires.</td></tr><tr><td>Grade and load</td><td>A downhill grade or different vehicle mass and braking system changes the maneuver.</td></tr><tr><td>Vehicle condition</td><td>Brakes, tires, and safety systems differ and require proper maintenance.</td></tr></tbody></table>
+      <p class="note warning"><strong>Safety boundary:</strong> Do not test this lesson by braking hard on a public road, and do not treat 106 or 292 feet as a following-distance rule. Adjust speed and space to actual law, visibility, traffic, road, weather, vehicle, and driver conditions.</p>
+    </section>
+    <section aria-labelledby="try-heading" id="try"><p class="kicker">05 · Practice</p><h2 id="try-heading">Build a two-part margin</h2>
+      <p>Open the <a href="stopping-margin-card.md">stopping-margin card</a>. Calculate the three multipliers, then mark which real-world factors are known and which require more margin.</p>
+      <h3>Knowledge check</h3><ol><li>Why does reaction distance roughly double when speed doubles?</li><li>Why does the simple braking term quadruple?</li><li>Why can neither result predict one real stop?</li></ol>
+      <details><summary>Reveal answer guidance</summary><p>With the same reaction time, twice the speed covers twice the ground before braking. The model squares speed, so doubling it multiplies the braking term by four. Real reaction, grip, grade, vehicle, tires, brakes, visibility, and weather do not stay fixed.</p></details>
+    </section>
+    <section aria-labelledby="references"><p class="kicker">06 · Next steps</p><h2 id="references">Read the assumptions beside the number</h2>
+      <p>FHWA's <a href="https://www.fhwa.dot.gov/publications/research/safety/17098/004.cfm">speed and geometric-design chapter</a> shows the two-part equation. Its <a href="https://highways.fhwa.dot.gov/safety/speed-management/guidelines-use-variable-speed-limit-systems-wet-weather/chapter-2-driver">wet-weather chapter</a> explains why driver, vehicle, surface, visibility, and grade change the outcome. The <a href="sources.md">source ledger</a> separates engineering foundations from the invented queue example.</p>
+    </section>
+  </main>
+  <footer class="wrap">Original educational diagram. Foundation guidance only; not a universal stopping-distance or following-distance rule.</footer>
+</body>
+</html>
