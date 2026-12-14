@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Stopping-distance comparison at 30 and 60 miles per hour</title>
+  <desc id="desc">A two-part model compares perception-reaction distance and braking distance. At 30 miles per hour the parts are 66 and 40 feet, totaling 106 feet. At 60 miles per hour they are 132 and 160 feet, totaling 292 feet. Reaction distance doubles while braking distance quadruples under the example assumptions.</desc>
+  <rect width="960" height="560" rx="28" fill="#f7fafc"/>
+  <text x="48" y="52" fill="#17324d" font-family="system-ui, sans-serif" font-size="28" font-weight="750">Stopping has two distances</text>
+  <text x="48" y="82" fill="#49647d" font-family="system-ui, sans-serif" font-size="17">NHTSA training example · fixed assumptions · not a vehicle guarantee</text>
+
+  <g font-family="system-ui, sans-serif">
+    <rect x="48" y="112" width="864" height="90" rx="18" fill="#e8f1fb" stroke="#2f6690" stroke-width="2"/>
+    <circle cx="94" cy="157" r="24" fill="#2f6690"/>
+    <text x="94" y="164" fill="#ffffff" font-size="21" font-weight="800" text-anchor="middle">1</text>
+    <text x="134" y="148" fill="#17324d" font-size="21" font-weight="750">See + react</text>
+    <text x="134" y="176" fill="#49647d" font-size="17">Distance ≈ speed × reaction time</text>
+    <path d="M452 157 H534" stroke="#355b7d" stroke-width="4"/>
+    <path d="M520 147 L536 157 L520 167" fill="none" stroke="#355b7d" stroke-width="4"/>
+    <circle cx="582" cy="157" r="24" fill="#b85c2d"/>
+    <text x="582" y="164" fill="#ffffff" font-size="21" font-weight="800" text-anchor="middle">2</text>
+    <text x="622" y="148" fill="#17324d" font-size="21" font-weight="750">Brake</text>
+    <text x="622" y="170" fill="#49647d" font-size="17">
+      <tspan x="622">Distance ∝ speed²</tspan>
+      <tspan x="622" dy="20">Level-road training model</tspan>
+    </text>
+
+    <text x="48" y="246" fill="#17324d" font-size="20" font-weight="750">30 mph</text>
+    <rect x="154" y="222" width="164" height="42" rx="8" fill="#4a90c2"/>
+    <rect x="318" y="222" width="100" height="42" rx="8" fill="#df7a3e"/>
+    <text x="236" y="249" fill="#ffffff" font-size="18" font-weight="750" text-anchor="middle">66 ft react</text>
+    <text x="368" y="249" fill="#24160f" font-size="18" font-weight="750" text-anchor="middle">40 ft brake</text>
+    <text x="438" y="249" fill="#17324d" font-size="20" font-weight="800">= 106 ft total</text>
+
+    <text x="48" y="326" fill="#17324d" font-size="20" font-weight="750">60 mph</text>
+    <rect x="154" y="302" width="328" height="42" rx="8" fill="#4a90c2"/>
+    <rect x="482" y="302" width="398" height="42" rx="8" fill="#df7a3e"/>
+    <text x="318" y="329" fill="#ffffff" font-size="18" font-weight="750" text-anchor="middle">132 ft react</text>
+    <text x="681" y="329" fill="#24160f" font-size="18" font-weight="750" text-anchor="middle">160 ft brake</text>
+    <text x="880" y="380" fill="#17324d" font-size="20" font-weight="800" text-anchor="end">= 292 ft total</text>
+
+    <rect x="48" y="394" width="416" height="112" rx="18" fill="#e8f1fb" stroke="#2f6690" stroke-width="2"/>
+    <text x="72" y="428" fill="#17324d" font-size="19" font-weight="750">Double speed → 2× reaction distance</text>
+    <text x="72" y="458" fill="#49647d" font-size="17">Same reaction time, twice the ground covered.</text>
+    <text x="72" y="486" fill="#49647d" font-size="17">66 ft → 132 ft</text>
+
+    <rect x="496" y="394" width="416" height="112" rx="18" fill="#fff0e5" stroke="#b85c2d" stroke-width="2"/>
+    <text x="520" y="428" fill="#17324d" font-size="19" font-weight="750">Double speed → 4× braking distance</text>
+    <text x="520" y="458" fill="#6e4630" font-size="17">Speed is squared in the simplified model.</text>
+    <text x="520" y="486" fill="#6e4630" font-size="17">40 ft → 160 ft</text>
+
+    <text x="48" y="540" fill="#5f3a22" font-size="16">Actual stops vary with visibility, driver, vehicle, tires, road grip, weather, load, brakes, and grade.</text>
+  </g>
+</svg>
+

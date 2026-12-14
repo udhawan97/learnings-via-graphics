@@ -2,7 +2,7 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**30 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**31 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
@@ -156,6 +156,15 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 ## Everyday life
 
 *Dad's Field Notes — home skills, communication, habits, nature, and practical safety.*
+
+### Road safety
+
+**[Why can twice the speed need much more than twice the stopping room?](editions/2026-12-13-stopping-distance/brief.md)** · December 13, 2026 · Foundation with FHWA and NHTSA guidance
+
+- **Read:** [visual brief](editions/2026-12-13-stopping-distance/brief.md) · [full guide (HTML)](editions/2026-12-13-stopping-distance/index.html)
+- **See:** [reaction and braking distance comparison](editions/2026-12-13-stopping-distance/assets/stopping-distance.svg)
+- **Try:** [15–20 minute stopping-margin card](editions/2026-12-13-stopping-distance/stopping-margin-card.md)
+- **Check:** [sources and limitations](editions/2026-12-13-stopping-distance/sources.md)
 
 ### Communication
 
