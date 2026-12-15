@@ -60,7 +60,7 @@ def retrieve(question: object, allowed_ids: set[str], *, min_overlap: int = 2):
     if ranked[0][0] / len(terms) < MIN_QUERY_COVERAGE:
         return None
     multi_part = type(question) is str and bool(
-        re.search(r"\b(?:and|also|plus)\b", question.lower())
+        re.search(r"(?:\b(?:and|also|plus)\b|;)", question.lower())
     )
     if len(ranked) > 1 and (
         ranked[0][0] == ranked[1][0]
