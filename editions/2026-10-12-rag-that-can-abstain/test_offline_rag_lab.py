@@ -50,6 +50,14 @@ class RetrievalGuardrails(unittest.TestCase):
         self.assertIn("NOT ENOUGH EVIDENCE", answer(question, self.allowed))
         self.assertIsNone(retrieve(question, self.allowed))
 
+    def test_punctuation_separated_multi_document_question_abstains(self):
+        question = (
+            "What is the refund request window; when do approved refunds "
+            "return to the original payment method?"
+        )
+        self.assertIn("NOT ENOUGH EVIDENCE", answer(question, self.allowed))
+        self.assertIsNone(retrieve(question, self.allowed))
+
     def test_query_coverage_boundary_is_inclusive(self):
         at_boundary = "refund request banana spaceship nebula"
         below_boundary = f"{at_boundary} volcano"
