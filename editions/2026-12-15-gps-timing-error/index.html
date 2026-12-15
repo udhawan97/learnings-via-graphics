@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Why tiny GPS timing errors become large range errors">
+  <title>GPS timing and range — Learnings via Graphics</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#172033;background:#f6f8fc}
+    *{box-sizing:border-box}html{overflow-wrap:anywhere}body{margin:0}.wrap{max-width:980px;margin:auto;padding:clamp(18px,4vw,44px)}
+    header{background:#101d38;color:#f8fafc}header a{color:#b8dcff}header h1{font-size:clamp(2rem,8vw,4rem);line-height:1.08;max-width:18ch;margin:.6rem 0}
+    header p{max-width:68ch;color:#dce7fc}.eyebrow,.kicker{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}.eyebrow{color:#9bd5ff}
+    main{display:grid;gap:22px}section,.card{background:#fff;border:1px solid #d8e1ed;border-radius:18px;padding:clamp(17px,3vw,28px)}
+    h2{line-height:1.2;margin-top:0}.kicker{color:#215c9d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+    .diagram{margin:0;background:#eef4ff;border-radius:14px;padding:12px;overflow-x:auto;overscroll-behavior-inline:contain}
+    .diagram img{display:block;width:800px;max-width:none;height:auto}.diagram:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+    .note{border-left:5px solid #3269cb;background:#eef4ff;padding:15px;border-radius:8px}.warning{border-left-color:#ea580c;background:#fff7ed}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #cbd5e1;padding:.6rem}.math{font-size:clamp(1rem,4vw,1.25rem);font-weight:700}
+    .skip{position:absolute;left:12px;top:-80px;padding:11px;background:#fff;color:#172033;z-index:10}.skip:focus{top:12px}footer{color:#52617a}
+    @media(max-width:400px){.wrap{padding:16px}section,.card{padding:16px;border-radius:14px}}
+    @media(prefers-color-scheme:dark){:root{color:#e7efff;background:#0b1425}section,.card{background:#152541;border-color:#354b70}a{color:#9ec7ff}.diagram,.note{background:#203657}.warning{background:#422817}.kicker,footer{color:#bdd5fa}th,td{border-color:#486088}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the guide</a>
+  <header><div class="wrap">
+    <nav aria-label="Reading options"><a href="brief.md">Visual brief</a> · <a href="../../archive.md">Browse topics</a> · <a href="sources.md">Evidence</a></nav>
+    <div class="eyebrow">The Horizon · Satellite navigation · December 15, 2026</div>
+    <h1>Why can one microsecond move a GPS range by about 300 metres?</h1>
+    <p>GPS turns radio-signal travel time into distance. That makes clocks part of the measuring instrument—and makes tiny timing offsets surprisingly large.</p>
+  </div></header>
+  <main class="wrap" id="main">
+    <section aria-labelledby="mechanism">
+      <p class="kicker">01 · Visual model</p>
+      <h2 id="mechanism">Timestamp → travel time → range</h2>
+      <figure class="diagram" tabindex="0" role="group" aria-labelledby="diagram-caption">
+        <img src="assets/timing-to-range.svg" width="800" height="440" alt="A satellite send time and receiver arrival time produce a travel time. Multiplying by the speed of light turns 10 nanoseconds into about 3 metres, 50 nanoseconds into 15 metres, and one microsecond into about 300 metres of one-range error.">
+        <figcaption id="diagram-caption">Scroll horizontally if needed. The scale is calculated from the defined speed of light; it is not a phone-accuracy claim.</figcaption>
+      </figure>
+      <p><strong>Text equivalent:</strong> A satellite broadcasts its position and send time. The receiver notes arrival time. Their difference, multiplied by 299,792,458 metres per second, gives a distance-like measurement. A final position combines several such measurements and corrections.</p>
+    </section>
+
+    <section aria-labelledby="why">
+      <p class="kicker">02 · The measuring trick</p>
+      <h2 id="why">GPS carries a stopwatch, not a tape measure</h2>
+      <p>A radio signal travels at nearly the speed of light. If a receiver knows when a satellite sent the signal and when it arrived, it can estimate the travel time. The relationship is simple:</p>
+      <p class="math">range = speed of light × travel time</p>
+      <p>The result is often called a <strong>pseudorange</strong>: a measured range that still contains clock offsets and propagation delays. “Pseudo” is a warning that the first number is not yet a perfect geometric distance.</p>
+    </section>
+
+    <section aria-labelledby="four">
+      <p class="kicker">03 · Why several satellites?</p>
+      <h2 id="four">The receiver must solve its clock too</h2>
+      <div class="grid">
+        <div class="card"><h3>Three coordinates</h3><p>Latitude, longitude and altitude describe the receiver's three-dimensional position.</p></div>
+        <div class="card"><h3>One clock offset</h3><p>A fourth unknown describes how far the receiver clock is from GPS time.</p></div>
+      </div>
+      <p>FAA guidance explains that a fourth satellite measurement lets an ordinary receiver solve position and time together instead of carrying its own atomic clock. More visible satellites can improve the solution, but geometry and signal quality still matter.</p>
+    </section>
+
+    <section aria-labelledby="example">
+      <p class="kicker">04 · Worked example</p>
+      <h2 id="example">Fifty nanoseconds becomes about fifteen metres</h2>
+      <ol>
+        <li>Convert 50 ns to seconds: 0.000000050 s.</li>
+        <li>Multiply by 299,792,458 m/s.</li>
+        <li>Result: 14.9896229 m, or about 15.0 m.</li>
+      </ol>
+      <div class="note"><strong>Say it precisely:</strong> “A 50 ns timing offset corresponds to about 15 m of error in one measured range.” Do not shorten that to “GPS is off by 15 m.”</div>
+    </section>
+
+    <section aria-labelledby="limits">
+      <p class="kicker">05 · Reality check</p>
+      <h2 id="limits">Range error is not final position error</h2>
+      <p>The position fix combines several ranges. Satellite geometry can amplify or reduce how one range error affects the final coordinates. Signals can also slow in the atmosphere, reflect from buildings, or be blocked. Receiver hardware and processing add more differences.</p>
+      <p class="note warning"><strong>Boundary:</strong> This educational model is not a navigation, surveying or safety calculator. A precise arithmetic result does not certify a receiver or a location.</p>
+    </section>
+
+    <section aria-labelledby="try">
+      <p class="kicker">06 · Practice</p>
+      <h2 id="try">Build a timing-error ruler</h2>
+      <p>Use the <a href="gps-timing-card.md">15–20 minute card</a> to convert 10 ns, 100 ns and 1 µs. Then name one factor that the multiplication omits.</p>
+      <h3>Quick check</h3>
+      <p>If the timing error doubles from 100 ns to 200 ns, what happens to the simple range error?</p>
+      <details><summary>Reveal the answer</summary><p>It doubles, from about 30 m to about 60 m. Distance is linear in time when the signal speed is fixed. The final position response is not necessarily the same because the receiver combines multiple ranges and corrections.</p></details>
+    </section>
+
+    <section aria-labelledby="next">
+      <p class="kicker">07 · Next step</p>
+      <h2 id="next">Draw the ranges</h2>
+      <p>GPS.gov's written <a href="https://www.gps.gov/trilateration">trilateration activity</a> turns several ranges into circles on a map. Look for where the circles intersect, then read its closing list of real-world error sources. No video is required.</p>
+      <p><a href="sources.md">Evidence and calculation audit</a> · <a href="brief.md">Return to the visual brief</a></p>
+    </section>
+  </main>
+  <footer class="wrap">Original educational diagram. Foundation lesson, not operational navigation guidance.</footer>
+</body>
+</html>
