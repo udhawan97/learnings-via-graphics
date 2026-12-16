@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">How GPS turns timing error into range error</title>
+  <desc id="desc">A satellite sends a timestamp to a receiver. Travel time multiplied by the speed of light gives a measured range. Example timing errors of 10 nanoseconds, 50 nanoseconds and one microsecond correspond to about 3, 15 and 300 metres of one-range error. A final position also depends on several ranges and other conditions.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" rx="24" fill="#f8fafc"/>
+  <text x="40" y="48" fill="#0f172a" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Timing becomes distance</text>
+  <text x="40" y="76" fill="#475569" font-family="system-ui, sans-serif" font-size="16">Illustrative scale using the defined speed of light</text>
+
+  <rect x="40" y="110" width="200" height="116" rx="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="140" y="148" text-anchor="middle" fill="#172554" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Satellite clock</text>
+  <text x="140" y="178" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="16">broadcasts send time t₁</text>
+  <text x="140" y="204" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="16">and satellite position</text>
+
+  <rect x="560" y="110" width="200" height="116" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="660" y="148" text-anchor="middle" fill="#14532d" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Receiver clock</text>
+  <text x="660" y="178" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="16">notes arrival time t₂</text>
+  <text x="660" y="204" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="16">and compares signals</text>
+
+  <path d="M252 168 H548" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="400" y="145" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, sans-serif" font-size="18" font-weight="700">radio signal</text>
+  <text x="400" y="198" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18">Δt = t₂ − t₁</text>
+  <text x="400" y="220" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="15">range = 299,792,458 m/s × Δt</text>
+
+  <g font-family="system-ui, sans-serif">
+    <rect x="40" y="258" width="216" height="76" rx="14" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="148" y="287" text-anchor="middle" fill="#312e81" font-size="17" font-weight="700">10 ns</text>
+    <text x="148" y="315" text-anchor="middle" fill="#0f172a" font-size="22">≈ 3.0 m</text>
+
+    <rect x="292" y="258" width="216" height="76" rx="14" fill="#fef3c7" stroke="#d97706"/>
+    <text x="400" y="287" text-anchor="middle" fill="#78350f" font-size="17" font-weight="700">50 ns</text>
+    <text x="400" y="315" text-anchor="middle" fill="#0f172a" font-size="22">≈ 15.0 m</text>
+
+    <rect x="544" y="258" width="216" height="76" rx="14" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="652" y="287" text-anchor="middle" fill="#7f1d1d" font-size="17" font-weight="700">1 µs</text>
+    <text x="652" y="315" text-anchor="middle" fill="#0f172a" font-size="22">≈ 299.8 m</text>
+  </g>
+
+  <rect x="40" y="360" width="720" height="50" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="400" y="382" text-anchor="middle" fill="#7c2d12" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Visible limit</text>
+  <text x="400" y="402" text-anchor="middle" fill="#7c2d12" font-family="system-ui, sans-serif" font-size="15">One range error is not automatically the same as final position error.</text>
+</svg>

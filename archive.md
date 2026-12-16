@@ -90,6 +90,15 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 
 *The Horizon — chips, quantum, robotics, energy, and infrastructure; distinguish research, pilots, and deployed capability.*
 
+### Satellite navigation
+
+**[Why can one microsecond of GPS timing error mean about 300 metres?](editions/2026-12-15-gps-timing-error/brief.md)** · December 15, 2026 · Foundation with current FAA, GPS.gov and NIST guidance
+
+- **Read:** [visual brief](editions/2026-12-15-gps-timing-error/brief.md) · [full guide (HTML)](editions/2026-12-15-gps-timing-error/index.html)
+- **See:** [timing-to-range scale](editions/2026-12-15-gps-timing-error/assets/timing-to-range.svg)
+- **Try:** [15–20 minute GPS timing-error card](editions/2026-12-15-gps-timing-error/gps-timing-card.md)
+- **Check:** [sources, calculation audit and limitations](editions/2026-12-15-gps-timing-error/sources.md)
+
 ### AI accelerator memory
 
 **[Why can a faster AI chip still wait on memory?](editions/2026-12-07-memory-bandwidth/brief.md)** · December 7, 2026 · Foundation with current Berkeley Lab, NVIDIA and AMD guidance
