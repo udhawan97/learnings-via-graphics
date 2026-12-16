@@ -8,11 +8,11 @@
   <title>Field Guide Template — Learnings via Graphics</title>
   <style>
     :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#16233c;background:#f7f9fc}
-    *{box-sizing:border-box} body{margin:0} a{color:#164fbd} a:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+    *{box-sizing:border-box} body{margin:0;overflow-wrap:anywhere} a{color:#164fbd} a:focus-visible,summary:focus-visible,.figure:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
     .wrap{max-width:1060px;margin:auto;padding:clamp(20px,4vw,48px)}
     header{background:#101d38;color:#f8fafc} header .eyebrow{color:#9bd5ff;text-transform:uppercase;letter-spacing:.16em;font-size:.85rem;font-weight:700}
     header h1{font-size:clamp(2rem,5vw,4.4rem);line-height:1.08;max-width:20ch;margin:.6rem 0} header p{max-width:70ch;color:#dce7fc}
-    main{display:grid;gap:24px} section,.card{background:white;border:1px solid #d9e2ef;border-radius:18px;padding:clamp(18px,3vw,30px)}
+    main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px} section,.card{background:white;border:1px solid #d9e2ef;border-radius:18px;padding:clamp(18px,3vw,30px)}
     h2{line-height:1.2;margin-top:0} h3{line-height:1.25} .muted{color:#455570} .kicker{color:#215c9d;font-weight:750;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
     .figure{margin-inline:0;background:#eff5ff;border-radius:14px;padding:16px;overflow-x:auto} svg{width:100%;height:auto;max-width:860px}
@@ -34,6 +34,7 @@
   </div></header>
   <main class="wrap" id="main">
     <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">How the mechanism works</h2>
+      <!-- For a wide diagram, add tabindex="0" to the figure, label it with its caption and test arrow-key scrolling at 320px. -->
       <figure class="figure"><svg viewBox="0 0 720 250" role="img" aria-labelledby="diagramtitle diagramdesc" xmlns="http://www.w3.org/2000/svg">
         <title id="diagramtitle">Template system flow from question to experiment to verified outcome</title>
         <desc id="diagramdesc">Three labeled stages linked by directional arrows. This is an illustrative placeholder, not a measured system.</desc>

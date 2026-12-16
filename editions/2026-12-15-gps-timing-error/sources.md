@@ -28,5 +28,5 @@ Using the exact defined constant:
 - Visual: `assets/timing-to-range.svg`; original illustrative scale, 800 × 440 native canvas. Its values map to the audited calculations above.
 - Practice: `gps-timing-card.md`; no account, download or equipment required; expected result is three conversions plus one stated accuracy factor.
 - Review: sequential pre-draft and exact-final Facts / Domain / Education / Accessibility / Safety review.
-- Checks completed in this run: current coverage and recent-delivery review; source URLs opened; archive/README paths and fragment targets reviewed; SVG source contains a title, description and text equivalent; arithmetic recomputed.
-- Required acceptance still missing: exact final SVG render at 800 × 440 and 400 × 220; full page at 320 CSS pixels with default and 200% text; keyboard scrolling of the diagram and keyboard access to answer disclosures. The source PR must remain unmerged until those checks pass on its exact head.
+- The first draft let the wide diagram stretch the whole page. The guide now keeps horizontal scrolling inside the figure so readers can read the surrounding text at 320 CSS pixels, including with doubled text.
+- See [the review record for PR #97](https://github.com/udhawan97/learnings-via-graphics/pull/97) for the exact revision, diagram renders, keyboard and layout checks, source review and limitations. Repeat these checks after any further change.
