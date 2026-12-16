@@ -55,7 +55,19 @@ A specific unfinished edition already claimed by a contributor, a demonstrated e
 
 Use original SVGs with accessible titles/descriptions and meaningful adjacent text. Save GitHub-readable versions in the edition's `assets/`; keep exports synchronized with inline originals. Label conceptual diagrams, invented examples, and measured results distinctly. Never invent chart values or imply measurements with decorative axes.
 
-Use semantic HTML, legible type, descriptive links, visible keyboard focus, and responsive layouts. Test narrow screens and zoom; offer full-size diagrams and text equivalents. No remote scripts, tracking pixels, external fonts, or copied illustrations. Inspect actual rendering when available and report any gap.
+Use semantic HTML, legible type, descriptive links, visible keyboard focus, and responsive layouts. Offer full-size diagrams and text equivalents. No remote scripts, tracking pixels, external fonts, or copied illustrations.
+
+### Design acceptance: fit, hierarchy, and reflow
+
+Owner feedback on December 16, 2026: text outside panel borders and malformed diagrams are reader-visible defects. A valid SVG, passing tests, or a clean outer canvas does not establish professional layout.
+
+- **Fit content inside its own panel.** Check every heading, label, caption, caveat and result against its intended inner boundary with visible padding. Fixed-coordinate SVG text does not wrap itself into a rectangle. Use explicit line breaks, more space or clearer wording; check the rendered font and fallback. Never hide a defect with clipping, `overflow:hidden`, or smaller type.
+- **Use a consistent visual system.** Keep spacing, alignment, typography, border weight, corner radii and color meanings consistent. Make reading order and hierarchy obvious. Route connectors and arrowheads clear of text, unrelated panels and other connectors; a connector should meet its intended boundary without obscuring it. Verify arrow direction and branch meaning against the explanation. Check units, legends and labels as carefully as the main diagram.
+- **Inspect the exact rendered artifact.** Render final standalone SVG bytes at native size and the intended minimum display size. Inspect the brief's image presentation and the full guide's embedded copy, not only the source or outer dimensions. Keep standalone/inline copies synchronized. Check every panel and connector; automated geometry checks support, but do not replace, visual inspection.
+- **Test the surrounding page.** For new or changed layouts or embedded diagrams, check 320, 768 and 1100 CSS-pixel widths, plus 320 pixels with 200% text. Prose must reflow without page-wide horizontal scrolling. Any necessary diagram scroller must be labelled, keyboard reachable and usable; test answer reveals, visible focus and supported light/dark modes. Recheck affected consumers when shared CSS or a template changes.
+- **Record evidence and hold failures.** In the PR record the exact SHA/files, renderer/browser and resolved font where available, dimensions, text-resize method, results and screenshots or render-artifact references where available. Distinguish visual, static and keyboard checks. If a required check fails or cannot run, keep the visual change in a source PR for a capable reviewer; do not merge it as accepted. Documentation-only changes need no invented browser gate.
+
+Within the existing mission and ownership limits, a reproduced clipping, overlap or readability defect qualifies for the story-selection error/accessibility exception. Repair the specific reader problem before unrelated polishing; do not claim the whole archive is audited from a sample. This guidance is applied; future-run compliance remains unverified until an actual candidate records and passes these checks.
 
 ## Evidence and scope
 
