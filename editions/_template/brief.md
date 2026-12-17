@@ -1,21 +1,21 @@
 # [One useful question — DRAFT]
 
-[Front page](../../README.md) · [Resource index](../../archive.md)
+<!-- Lead with the actual SVG from assets/. Give it meaningful alt text and a full-size link. -->
+[Show the mechanism in one phone-readable diagram. Label it conceptual, illustrative or measured. Explain the relationship in accessible text and link the claim to sources.md.]
+
+> **The takeaway:** [40–60 words: answer the question, explain why it matters, and name the main boundary.]
 
 **[Primary category / established track] · [Topic] · Edition YYYY-MM-DD · [Evidence status]**
 
 Visual brief: [estimated 3–5] minutes · Optional practice: [15–30] minutes
 
-> **The takeaway:** [40–60 words: answer the question, explain why it matters, and name the main boundary.]
-
-## See the mechanism
-
-<!-- Create a real original SVG in assets/ before adding an image link. -->
-[Insert one annotated diagram and a descriptive full-size link. Provide equivalent text here. Label it conceptual, illustrative, or measured and link supporting claims to sources.md.]
-
 ## Follow one example
 
-[Inputs → choice → result. State whether the example is invented or observed. Use a second visual only if it explains a different relationship.]
+[Invented or observed? Give the inputs and ask the reader to predict what changes.]
+
+<!-- Prefer a second SVG showing the choice and result side by side or over time.
+     Include alt text, a full-size link and a text equivalent. Omit if the first view already shows this. -->
+[Explain the result and how to check it. Do not narrate every label twice.]
 
 ## Keep this artifact
 
@@ -42,4 +42,7 @@ Visual brief: [estimated 3–5] minutes · Optional practice: [15–30] minutes
 
 [Full illustrated guide](index.html) · [Evidence and limitations](sources.md)
 
-<!-- 250–450 prose words including captions/checklists; code/source tables excluded. Remove all placeholders and this instruction before publication. -->
+[Front page](../../README.md) · [Resource index](../../archive.md)
+
+<!-- Aim for 250–300 within 250–450 prose words including captions/checklists; code/source tables excluded.
+     Check static SVGs before rendering. Remove all placeholders and author notes before publication. -->
