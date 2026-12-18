@@ -16,11 +16,11 @@
   <rect class="memory" x="64" y="146" width="188" height="94" rx="14"/>
   <text class="small" x="90" y="179">HBM traffic</text>
   <text class="big" x="90" y="216">24 GB</text>
-  <path class="line" d="M260 193 H350"/>
+  <path class="line" d="M260 193 H358"/>
   <text class="small" x="266" y="173">3 TB/s peak</text>
-  <rect class="compute" x="358" y="146" width="160" height="94" rx="14"/>
-  <text class="small" x="383" y="179">Compute</text>
-  <text class="big" x="383" y="216">math</text>
+  <rect class="compute" x="378" y="146" width="140" height="94" rx="14"/>
+  <text class="small" x="390" y="179">Compute</text>
+  <text class="big" x="390" y="216">math</text>
 
   <text class="small" x="64" y="294">Ideal memory time</text>
   <text class="big" x="64" y="332">24 ÷ 3,000 = 8 ms</text>
