@@ -12,7 +12,7 @@
 | Visual brief | 3–5 minutes; 250–450 prose words | 1–2 explanatory visuals, one worked example, one visible limitation, one reusable artifact or direct link, one quick check |
 | Optional depth | Full guide; practice separately estimated at 15–30 minutes | Prerequisites, terms, alternatives, failure modes, three questions with answers, dated sources, and observable practice outcomes |
 
-Put the mechanism before extended background. Count prose, captions, and checklists toward the brief budget; exclude code and source tables. Estimate time for diagram inspection too. Keep essential safety and uncertainty in the brief; only optional depth belongs behind links or disclosures. Do not shrink type to fit more text.
+**Question → picture → takeaway.** Put the first SVG directly below the question, before navigation and metadata. Aim for 250–300 words within the 250–450 range. Count captions and checklists, not code or source tables. Allow reading time for the figures. Keep safety limits and uncertainty visible; move optional background to the guide.
 
 ## Choose one home
 
@@ -45,6 +45,10 @@ A specific unfinished edition already claimed by a contributor, a demonstrated e
 
 ## Make the visual do the teaching
 
+Sketch two views before writing. The first explains **how it works**. The second shows **what changes** in the worked example. For instance, draw which servers can take requests while one warms up, then show where traffic can go after it becomes ready. Ask the reader to predict the change. Prefer both views when they teach different things; use one when it already answers both questions.
+
+In a longer guide, 3–5 useful figures can carry a mechanism, example, failure and recovery. Include the brief's figures in that count, not duplicate exports. This is not a quota. Cut repeated narration rather than putting paragraphs inside boxes. At phone width, can a beginner follow the sequence and explain the result from the pictures? Can someone using only the text reach the same conclusion?
+
 | Need to explain | Prefer |
 | --- | --- |
 | Sequence or causality | Labeled flow with inputs, outputs, and failure branches |
@@ -56,6 +60,13 @@ A specific unfinished edition already claimed by a contributor, a demonstrated e
 Use original SVGs with accessible titles/descriptions and meaningful adjacent text. Save GitHub-readable versions in the edition's `assets/`; keep exports synchronized with inline originals. Label conceptual diagrams, invented examples, and measured results distinctly. Never invent chart values or imply measurements with decorative axes.
 
 Use semantic HTML, legible type, descriptive links, visible keyboard focus, and responsive layouts. Offer full-size diagrams and text equivalents. No remote scripts, tracking pixels, external fonts, or copied illustrations.
+
+### Check static SVGs before rendering
+
+Run `python3 scripts/check_svg.py` from the repository root on the exact candidate. Inspect the source as well: this offline check covers the library's static drawing conventions, not arbitrary untrusted files. It is neither a sanitizer nor visual acceptance.
+
+- Use local shapes, text and styles. Keep IDs unique, including across inline figures. Check local references such as `url(#arrow)` and accessible labels. Export each inline diagram to the same edition's `assets/` without reformatting.
+- No scripts, event handlers, embedded HTML, document type or entity declarations, CSS imports or external loads inside SVGs. Prefer a local `<img>` with descriptive alt text to `<object>` for static figures. Keep source links and reviewed practice controls in the surrounding document.
 
 ### Design acceptance: fit, hierarchy, and reflow
 
@@ -79,6 +90,8 @@ This checklist also applies to existing editions, not only new submissions. Work
 4. **Confirm, then advance gradually.** Read back merged bytes and verify the prior step before taking the next batch on a later real run. Once functional/accessibility defects are clear, improve consistency of typography, spacing, hierarchy and diagram conventions in similarly scoped, evidence-backed steps. Recheck verified items when their dependencies change or new feedback demonstrates a regression; do not endlessly rework unchanged accepted graphics.
 
 For each active slice, carry a stable key, first-seen date, affected paths/consumers, base/candidate SHA, reproduced defect, completed checks, remaining gates, owner and one next action in the existing work PR or another already-allowed handoff. Elf implements; Mobster rechecks the same candidate; the supervisor reconciles progress and unresolved findings. Do not create routine status-only commits or backlog-only issues. Progress is per artifact and exact revision: one repaired graphic is not a completed library audit. Mark the overall audit complete only when the agreed inventory has explicit passing evidence and no unresolved design defects. No work or continuous monitoring is implied between invocations.
+
+After confirmed defects, improve discovery with one linked, phone-readable preview per section and a path to the full archive. Then revisit one text-heavy lesson at a time under the story selection rule. Choose a specific reader decision that a picture makes easier. Verify that the next reader can make that decision; do not add decorative images or count repairs as new editions.
 
 ## Evidence and scope
 

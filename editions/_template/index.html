@@ -35,7 +35,9 @@
   </div></header>
   <main class="wrap" id="main">
     <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">How the mechanism works</h2>
-      <!-- For a wide diagram, add tabindex="0" to the figure, label it with its caption and test arrow-key scrolling at 320px. -->
+      <!-- Reuse the brief's mechanism. Prefer a local img with alt text for static figures.
+           If inline, use page-unique IDs and export identical SVGs. Run scripts/check_svg.py before rendering.
+           For a wide diagram, add tabindex="0" to the figure, label it with its caption and test arrow-key scrolling at 320px. -->
       <figure class="figure"><svg viewBox="0 0 720 250" role="img" aria-labelledby="diagramtitle diagramdesc" xmlns="http://www.w3.org/2000/svg">
         <title id="diagramtitle">Template system flow from question to experiment to verified outcome</title>
         <desc id="diagramdesc">Three labeled stages linked by directional arrows. This is an illustrative placeholder, not a measured system.</desc>
@@ -52,6 +54,9 @@
     <p><strong>Text equivalent:</strong> [Explain every meaningful step or relationship without relying on the graphic or its colors.]</p>
     <section aria-labelledby="why"><p class="kicker">02 · Why it matters</p><h2 id="why">What problem are we actually solving?</h2><p>Explain the real-world consequence. Replace all template text with sourced material before publishing.</p></section>
     <section aria-labelledby="basics"><p class="kicker">03 · Foundations</p><h2 id="basics">The concept from first principles</h2><div class="grid"><div class="card"><h3>Key term A</h3><p>Simple accurate definition.</p></div><div class="card"><h3>Key term B</h3><p>Explain what it adds or changes.</p></div></div></section>
+    <!-- Reuse the worked-example SVG where useful. Ask for a prediction before showing the changed input and result.
+         Across the guide, consider 3–5 distinct views including the brief's figures, never a quota.
+         Show a failure and recovery in the next section if a picture helps. Give each figure a text equivalent. -->
     <section aria-labelledby="case"><p class="kicker">04 · In practice</p><h2 id="case">A realistic worked example</h2><p>Walk through inputs, constraints, choices, output and ways to verify it. For technical issues, include Build / Test / Ship Safely; for life skills, a decision tree or checklist; for frontier technology, a maturity map.</p><div class="note"><strong>Field wisdom:</strong> Prefer a reversible small experiment with a clear success criterion to a big confident guess.</div></section>
     <section aria-labelledby="limits"><p class="kicker">05 · Reality check</p><h2 id="limits">Failure modes, costs and counterarguments</h2><p>Distinguish facts from estimates and prototypes. Explain safety, privacy, economic trade-offs and when professional help is needed.</p></section>
     <section aria-labelledby="try"><p class="kicker">06 · Practice</p><h2 id="try">Your 20-minute challenge</h2><ol><li>Define a small testable question.</li><li>Try a reversible experiment.</li><li>Record what actually happened.</li></ol><h3>Knowledge check</h3><ol><li>What is the mechanism?</li><li>Where could it fail?</li><li>How would you know the approach worked?</li></ol><details><summary>Reveal answer guidance</summary><p>Answers must be filled with topic-specific explanations, not generic filler.</p></details></section>
