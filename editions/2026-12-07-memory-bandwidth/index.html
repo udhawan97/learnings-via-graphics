@@ -8,6 +8,13 @@
   <title>Why a faster AI chip can wait on memory — Learnings via Graphics</title>
   <style>
     :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#17243e;background:#f6f9fc}*{box-sizing:border-box}body{margin:0}a{color:#1856a3}a:focus-visible,summary:focus-visible,.figure:focus-visible{outline:3px solid #d97900;outline-offset:3px}.wrap{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px)}header{background:#172d4f;color:#f8fbff}header a{color:#bce2ff}.eyebrow{color:#a7e3ff;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:750}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.08;max-width:21ch;margin:.5rem 0}header p{max-width:72ch;color:#dcefff}main{display:grid;gap:22px}section,.card{background:#fff;border:1px solid #d4deea;border-radius:18px;padding:clamp(18px,3vw,30px)}h2{line-height:1.2;margin-top:0}h3{line-height:1.25}.kicker{color:#176872;font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}.figure{margin:0;background:#eef6fb;border-radius:14px;padding:14px;overflow-x:auto}.figure img{display:block;width:100%;min-width:720px;height:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.note{border-left:5px solid #28734f;background:#eaf8f0;padding:16px;border-radius:8px}.warning{border-left-color:#a56200;background:#fff3d6}.tag{display:inline-block;border:1px solid #9aabc0;border-radius:999px;padding:3px 11px;font-size:.84rem;margin:4px 6px 4px 0}.skip{position:absolute;left:14px;top:-80px;padding:12px;background:#fff;color:#17243e;z-index:10}.skip:focus{top:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d4deea;padding:.65rem}.muted,footer{color:#4b5c76}footer{padding:26px 0;font-size:.9rem}@media(prefers-color-scheme:dark){:root{background:#0d1724;color:#edf5ff}section,.card{background:#17283b;border-color:#3a5268}a{color:#9fcaff}.figure,.note{background:#1d3549}.warning{background:#4a3918}.kicker{color:#8cdce4}.muted,footer{color:#c2d0df}th,td{border-color:#3d566d}}
+    html{overflow-wrap:anywhere}
+    main{grid-template-columns:minmax(0,1fr)}
+    figure{margin:0}
+    figcaption{margin-top:.65rem}
+    .table-scroll{overflow-x:auto}
+    .table-scroll:focus-visible{outline:3px solid #d97900;outline-offset:3px}
+    table{min-width:32rem;overflow-wrap:normal}
   </style>
 </head>
 <body>
@@ -21,7 +28,13 @@
   </div></header>
   <main class="wrap" id="main">
     <section aria-labelledby="mechanism"><p class="kicker">01 · Visual model</p><h2 id="mechanism">Compare the math path with the byte path</h2>
-      <figure class="figure" tabindex="0" aria-label="Scrollable comparison of compute time and memory-transfer time"><img src="assets/memory-roofline.svg" alt="An invented workload needs three milliseconds of arithmetic but eight milliseconds to move twenty-four gigabytes through a three-terabyte-per-second memory path."><figcaption>The slower ideal path sets the perfect-overlap lower bound.</figcaption></figure>
+      <p>If the diagram or table is wider than your screen, swipe sideways or press Tab to focus it and use the arrow keys.</p>
+      <figure>
+        <div class="figure" role="group" tabindex="0" aria-label="Scrollable comparison of compute time and memory-transfer time">
+          <img src="assets/memory-roofline.svg" alt="An invented workload needs three milliseconds of arithmetic but eight milliseconds to move twenty-four gigabytes through a three-terabyte-per-second memory path.">
+        </div>
+        <figcaption>The slower ideal path sets the perfect-overlap lower bound.</figcaption>
+      </figure>
       <p><strong>Text equivalent:</strong> One invented step moves 24 GB through a 3 TB/s external-memory path, giving an ideal 8 ms transfer floor. The arithmetic takes 3 ms. Even if transfer and compute overlap perfectly, the step cannot finish before the slower 8 ms path. This is a ceiling estimate using peak inputs, not a measurement.</p>
     </section>
     <section aria-labelledby="terms"><p class="kicker">02 · Foundations</p><h2 id="terms">Name the two resources</h2><div class="grid">
@@ -34,12 +47,14 @@
       <div class="note"><strong>Evidence labels matter:</strong> “3 TB/s peak” and “24 GB assumed” produce an ideal estimate. Replace both with profiler measurements before claiming an observed bottleneck.</div>
     </section>
     <section aria-labelledby="levers"><p class="kicker">04 · Design levers</p><h2 id="levers">Change bytes or useful work per byte</h2>
-      <table><thead><tr><th>Lever</th><th>What it may change</th><th>Boundary</th></tr></thead><tbody>
-        <tr><td>Reuse and batching</td><td>More useful work per fetched block</td><td>Requires cache capacity and compatible requests</td></tr>
-        <tr><td>Lower precision or compression</td><td>Fewer external bytes</td><td>May affect accuracy or add conversion work</td></tr>
-        <tr><td>Kernel fusion and layout</td><td>Fewer intermediate reads/writes</td><td>Software and shapes determine the benefit</td></tr>
-        <tr><td>More bandwidth</td><td>Shorter byte-transfer floor</td><td>Other paths, synchronization, or compute may become limiting</td></tr>
-      </tbody></table>
+      <div class="table-scroll" role="region" aria-label="Scrollable comparison of design choices" tabindex="0">
+        <table><thead><tr><th>Lever</th><th>What it may change</th><th>Boundary</th></tr></thead><tbody>
+          <tr><td>Reuse and batching</td><td>More useful work per fetched block</td><td>Requires cache capacity and compatible requests</td></tr>
+          <tr><td>Lower precision or compression</td><td>Fewer external bytes</td><td>May affect accuracy or add conversion work</td></tr>
+          <tr><td>Kernel fusion and layout</td><td>Fewer intermediate reads/writes</td><td>Software and shapes determine the benefit</td></tr>
+          <tr><td>More bandwidth</td><td>Shorter byte-transfer floor</td><td>Other paths, synchronization, or compute may become limiting</td></tr>
+        </tbody></table>
+      </div>
     </section>
     <section aria-labelledby="limits"><p class="kicker">05 · Reality check</p><h2 id="limits">A roofline is a bound, not a benchmark</h2>
       <p>Different cache levels have different bandwidths. Host-to-device and device-to-device links are separate paths. Sparse or scattered access may deliver less than a sequential peak. Several kernels can have different constraints inside one model.</p>
