@@ -2,11 +2,13 @@
 
 [Front page](README.md) · [How to read or run a lab](docs/reading-guide.md) · [How categories work](docs/editorial-standards.md#choose-one-home)
 
-**31 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
+**32 completed editions across four sections.** Each has a visual brief, an original diagram, a practice activity and a dated source ledger. Some Engineering editions also have Python labs. The dates identify when each edition appeared.
 
 [Engineering](#engineering) · [Frontier technology](#frontier-technology) · [Everyday life](#everyday-life) · [Work & money](#work-and-money)
 
 ## Newsletter issues
+
+[December 22, 2026 · A fan, a clock and a traffic gate](issues/2026-12-22.md) — three prediction-and-reveal puzzles across Everyday life, Frontier technology and Engineering.
 
 [November 15, 2026 · A hill, a heat pump and a book fair](issues/2026-11-15.md) — three reader puzzles across Everyday life, Frontier technology and Work & money.
 
