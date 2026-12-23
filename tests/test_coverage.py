@@ -58,12 +58,34 @@ class CoverageCheck(unittest.TestCase):
         self.add_edition("hills", "Everyday life", "Map reading")
         self.add_edition("heat", "Frontier technology", "Heat pumps")
         self.write("issues/2026-11-15.md", "## Everyday life · Hill\n[Map](../editions/hills/brief.md)\n## Frontier technology · Heat\n[Heat](../editions/heat/brief.md)")
+        self.link_issue("issues/2026-11-15.md")
         self.git("add", ".")
         self.write("issues/2026-11-15.md", "unstaged change")
+        self.write("README.md", "unstaged change")
         staged = self.check()
         self.assertIn("heat, hills", staged)
         self.git("commit", "-qm", "Mixed issue")
         self.assertEqual(staged, self.check("--base", base, "--head", "HEAD"))
+
+    def link_issue(self, path):
+        self.write("README.md", f"[Latest](./{path})\n")
+        with (self.root / "archive.md").open("a", encoding="utf-8") as index:
+            index.write(f"\n[Issue]({path})\n")
+
+    def test_new_issue_needs_a_link_from_both_entry_points(self):
+        self.add_edition("hills", "Everyday life", "Map reading")
+        self.commit("Add map lesson")
+        path = "issues/2026-11-22.md"
+        self.write(path, "## Engineering · Files\n[Files](../editions/original/brief.md)\n"
+                         "## Everyday life · Hills\n[Map](../editions/hills/brief.md)\n")
+        self.link_issue(path)
+        self.git("add", path, "README.md")
+        self.assertIn(f"archive.md must link to {path}", self.check("--exception", "Reprint", expected=1))
+        self.git("add", "archive.md")
+        self.check()
+        self.write("README.md", f"[Last week](issues/2026-11-15.md)\n{path}\n")
+        self.git("add", "README.md")
+        self.assertIn(f"README.md must link to {path}", self.check(expected=1))
 
     def test_one_desk_issue_cannot_use_an_exception_to_skip_the_mix(self):
         self.write("issues/2026-11-15.md", "## Engineering · Files\n[Files](../editions/original/brief.md)")
@@ -108,6 +130,7 @@ class CoverageCheck(unittest.TestCase):
         self.write("issues/2026-11-15.md", issue)
         self.commit("Two featured stories")
         self.write("issues/2026-11-22.md", issue)
+        self.link_issue("issues/2026-11-22.md")
         self.git("add", ".")
         self.assertIn("previous four issues", self.check(expected=1))
         self.write("issues/2026-11-22.md", "## Engineering · Files\n[Files](../editions/original/brief.md)\n"
