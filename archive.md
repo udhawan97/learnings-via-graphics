@@ -265,7 +265,7 @@ Trace authorized evidence through retrieval, support checks, citations, and abst
 
 - **Read:** [visual brief](editions/2026-12-01-offer-time-window/brief.md) · [full guide (HTML)](editions/2026-12-01-offer-time-window/index.html)
 - **See:** [two-year offer timeline](editions/2026-12-01-offer-time-window/assets/offer-time-window.svg)
-- **Try:** [20-minute offer comparison card](editions/2026-12-01-offer-time-window/offer-comparison-card.md)
+- **Try:** [20-minute offer comparison card](editions/2026-12-01-offer-time-window/offer-comparison-card.md) · [five-offer median practice](editions/2026-12-01-offer-time-window/five-offer-median-card.md)
 - **Check:** [sources and limitations](editions/2026-12-01-offer-time-window/sources.md)
 
 **[Where did the rest of my paycheck go?](editions/2026-11-23-read-a-pay-stub/brief.md)** · November 23, 2026 · Foundation with current federal guidance

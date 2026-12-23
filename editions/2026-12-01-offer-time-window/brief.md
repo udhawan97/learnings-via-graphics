@@ -31,7 +31,7 @@ This is not a forecast. It assumes unchanged salaries, 24 months of employment a
 
 ## Try and check
 
-Use the [20-minute offer comparison card](offer-comparison-card.md) with invented figures. Success is producing a guaranteed gross-cash subtotal and a separate list of conditional, delayed and noncash items.
+Use the [20-minute offer comparison card](offer-comparison-card.md) with invented figures. Then try the [five-offer median practice](five-offer-median-card.md) to normalize five 24-month totals, sort them and identify the middle value. Success is producing comparable guaranteed gross-cash subtotals while keeping conditional, delayed and noncash items separate.
 
 **Quick check:** Offer X pays $75,000 plus an $8,000 signing bonus. Offer Y pays $79,000 each year. Ignoring every other term, which has more guaranteed gross cash over two years?
 
