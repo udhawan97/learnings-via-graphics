@@ -10,11 +10,11 @@ Assume unchanged salary, 24 full months of employment and no repayment condition
 
 `24-month guaranteed gross cash = annual salary × 2 + guaranteed one-time cash`
 
-- **Cedar:** $72,000 annual salary; $4,000 one-time cash → ____________________
-- **Birch:** $75,000 annual salary; $1,000 one-time cash → ____________________
-- **Alder:** $77,000 annual salary; $0 one-time cash → ____________________
-- **Maple:** $80,000 annual salary; $5,000 one-time cash → ____________________
 - **Pine:** $95,000 annual salary; $40,000 one-time cash → ____________________
+- **Birch:** $75,000 annual salary; $1,000 one-time cash → ____________________
+- **Maple:** $80,000 annual salary; $5,000 one-time cash → ____________________
+- **Cedar:** $72,000 annual salary; $4,000 one-time cash → ____________________
+- **Alder:** $77,000 annual salary; $0 one-time cash → ____________________
 
 ## 2. Sort the comparable totals
 
@@ -69,11 +69,11 @@ One reason this median is not the best offer or fair market pay: _______________
 <details>
 <summary>Reveal the worked answer</summary>
 
-- Cedar: $72,000 × 2 + $4,000 = **$148,000**
-- Birch: $75,000 × 2 + $1,000 = **$151,000**
-- Alder: $77,000 × 2 + $0 = **$154,000**
-- Maple: $80,000 × 2 + $5,000 = **$165,000**
 - Pine: $95,000 × 2 + $40,000 = **$230,000**
+- Birch: $75,000 × 2 + $1,000 = **$151,000**
+- Maple: $80,000 × 2 + $5,000 = **$165,000**
+- Cedar: $72,000 × 2 + $4,000 = **$148,000**
+- Alder: $77,000 × 2 + $0 = **$154,000**
 
 Sorted order: $148,000; $151,000; **$154,000**; $165,000; $230,000. The median is $154,000.
 
