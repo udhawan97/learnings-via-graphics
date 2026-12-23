@@ -11,6 +11,7 @@ import sys
 DESKS = ("Engineering", "Frontier technology", "Everyday life", "Work & money")
 BRIEF = re.compile(r"\]\((?:\.\./)?editions/([^/)]+)/brief\.md(?:#[^)]*)?\)")
 EDITION_LINK = re.compile(r"\]\((editions/(?!_template/)[^)#]+)(?:#[^)]*)?\)")
+ISSUE_LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\((?:\./)?(issues/[^)#\s]+)(?:#[^)\n]*)?\)")
 ISSUE = re.compile(r"issues/(\d{4}-\d{2}-\d{2})\.md")
 WINDOW = 4
 
@@ -128,6 +129,10 @@ def check_issues(base, head, compare, records):
             raise ValueError(f"{path} needs featured briefs from at least two sections")
         if path in previous:
             continue
+        # New issues must be reachable from both entry points in the reviewed tree.
+        for page in ("README.md", "archive.md"):
+            if path not in ISSUE_LINK.findall(read_file(head, page)):
+                raise ValueError(f"{page} must link to {path}")
         earlier = sorted((name for name in issues if name < path), reverse=True)[:WINDOW]
         recent = {slug for name in earlier
                   for slug in featured_stories(base if name in previous else head, name).values()}
