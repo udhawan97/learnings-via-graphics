@@ -8,6 +8,8 @@
 
 ## Newsletter issues
 
+[December 23, 2026 · No reply. Should you send it again?](issues/2026-12-23.md) — Catch a pickup mix-up and avoid a duplicate poster order in Everyday life and Engineering.
+
 [December 22, 2026 · A fan, a clock and a traffic gate](issues/2026-12-22.md) — three prediction-and-reveal puzzles across Everyday life, Frontier technology and Engineering.
 
 [November 15, 2026 · A hill, a heat pump and a book fair](issues/2026-11-15.md) — three reader puzzles across Everyday life, Frontier technology and Work & money.
