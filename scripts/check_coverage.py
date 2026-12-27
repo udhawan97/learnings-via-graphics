@@ -116,6 +116,14 @@ def check_issues(base, head, compare, records):
     for path in sorted(deleted & previous):
         if path.endswith(".md"):
             raise ValueError(f"Published issue {path} cannot be removed")
+
+    # The archive is the permanent entry point; README can rotate older issues out.
+    old_archive_links = set(ISSUE_LINK.findall(read_file(base, "archive.md")))
+    new_archive_links = set(ISSUE_LINK.findall(read_file(head, "archive.md")))
+    for path in sorted((previous & old_archive_links) - new_archive_links):
+        if ISSUE.fullmatch(path):
+            raise ValueError(f"archive.md must keep its link to published issue {path}")
+
     issues = {path for path in previous.union(changed) if path.endswith(".md")}
     reprints = []
     for path in sorted(set(changed) & issues):
