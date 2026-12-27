@@ -166,6 +166,33 @@ class CoverageCheck(unittest.TestCase):
         result = self.check("--exception", "Documented maintenance", expected=1)
         self.assertIn("Published issue issues/2026-11-15.md cannot be removed", result)
 
+    def test_published_issue_keeps_its_archive_link_when_front_page_rotates(self):
+        self.add_edition("hills", "Everyday life", "Map reading")
+        issue = "issues/2026-11-15.md"
+        self.write(issue, "## Engineering · Files\n[Files](../editions/original/brief.md)\n"
+                          "## Everyday life · Hills\n[Map](../editions/hills/brief.md)\n")
+        self.link_issue(issue)
+        self.commit("Publish an indexed issue")
+        base = self.git("rev-parse", "HEAD")
+        archive = (self.root / "archive.md").read_text(encoding="utf-8")
+
+        self.write("README.md", "[Browse all issues](archive.md#newsletter-issues)\n")
+        self.git("add", "README.md")
+        self.check()
+
+        self.write("archive.md", archive.replace(f"[Issue]({issue})\n", ""))
+        self.git("add", "archive.md")
+        self.write("archive.md", archive)  # An unstaged restoration cannot hide the loss.
+        error = f"archive.md must keep its link to published issue {issue}"
+        self.assertIn(error, self.check(expected=1))
+        self.assertIn(error, self.check("--exception", "Routine index cleanup", expected=1))
+        self.git("commit", "-qm", "Lose an archive link")
+        self.assertIn(error, self.check("--base", base, "--head", "HEAD", expected=1))
+
+        self.write("archive.md", archive.replace(f"[Issue]({issue})", f"[Back issue](./{issue})"))
+        self.git("add", "archive.md")
+        self.check("--base", base)
+
     def test_published_issue_cannot_be_renamed(self):
         self.add_edition("hills", "Everyday life", "Map reading")
         issue = ("## Engineering · Files\n[Files](../editions/original/brief.md)\n"
