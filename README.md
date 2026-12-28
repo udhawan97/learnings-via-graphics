@@ -2,9 +2,9 @@
 
 A visual newsletter for people meeting a subject for the first time. Make a prediction, open the answer, and follow a short illustrated brief if you want to keep going.
 
-**Latest issue · [December 23, 2026: No reply. Should you send it again?](issues/2026-12-23.md)** — Try two choices about one poster order.
+**Latest issue · [December 28, 2026: What hasn’t happened yet?](issues/2026-12-28.md)** — Check a robot’s cup lift and decide who can pay Tuesday’s bill.
 
-Previous issues: [December 22 · A fan, a clock and a traffic gate](issues/2026-12-22.md) · [November 15 · A hill, a heat pump and a book fair](issues/2026-11-15.md)
+Previous issues: [December 23 · No reply. Should you send it again?](issues/2026-12-23.md) · [December 22 · A fan, a clock and a traffic gate](issues/2026-12-22.md) · [November 15 · A hill, a heat pump and a book fair](issues/2026-11-15.md)
 
 ## From the archive · November 15, 2026
 
