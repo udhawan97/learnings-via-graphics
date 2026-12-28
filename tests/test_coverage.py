@@ -87,6 +87,25 @@ class CoverageCheck(unittest.TestCase):
         self.git("add", "README.md")
         self.assertIn(f"README.md must link to {path}", self.check(expected=1))
 
+    def test_new_issue_needs_links_outside_comments_on_both_pages(self):
+        self.add_edition("hills", "Everyday life", "Map reading")
+        self.commit("Add map lesson")
+        path = "issues/2026-11-22.md"
+        self.write(path, "## Engineering · Files\n[Files](../editions/original/brief.md)\n"
+                         "## Everyday life · Hills\n[Map](../editions/hills/brief.md)\n")
+        self.link_issue(path)
+        self.git("add", ".")
+        for page in ("README.md", "archive.md"):
+            with self.subTest(page=page):
+                original = (self.root / page).read_text(encoding="utf-8")
+                line = next(line for line in original.splitlines() if path in line)
+                self.write(page, original.replace(line, f"<!--\n{line}\n-->"))
+                self.git("add", page)
+                self.assertIn(f"{page} must link to {path}", self.check("--exception", "Reprint", expected=1))
+                self.write(page, original)
+                self.git("add", page)
+                self.check()
+
     def test_one_desk_issue_cannot_use_an_exception_to_skip_the_mix(self):
         self.write("issues/2026-11-15.md", "## Engineering · Files\n[Files](../editions/original/brief.md)")
         self.git("add", ".")
@@ -192,6 +211,34 @@ class CoverageCheck(unittest.TestCase):
         self.write("archive.md", archive.replace(f"[Issue]({issue})", f"[Back issue](./{issue})"))
         self.git("add", "archive.md")
         self.check("--base", base)
+
+    def test_commented_back_issue_is_not_an_archive_link(self):
+        path = "issues/2026-11-15.md"
+        self.write(path, "Published issue\n")
+        self.link_issue(path)
+        self.commit("Publish an indexed issue")
+        archive = (self.root / "archive.md").read_text(encoding="utf-8")
+        link = f"[Issue]({path})"
+        for hidden in (f"Note <!-- {link} -->", f"Note <!--\n{link}\n-->", f"<!--\n{link}\n-->",
+                       f"<!-- note --> {link}", f"[Issue]<!-- note -->({path})", f"<!--\n{link}"):
+            with self.subTest(hidden=hidden):
+                self.write("archive.md", archive.replace(link, hidden))
+                self.git("add", "archive.md")
+                self.write("archive.md", archive)
+                self.assertIn(f"archive.md must keep its link to published issue {path}",
+                              self.check("--exception", "Cleanup", expected=1))
+
+        for visible in (f"Note <!-- {link} --> [Read](./{path}#story)",
+                        f"Use `<!--` to start a comment.\n\n{link}\n\n<!-- Footer -->"):
+            self.write("archive.md", archive.replace(link, visible))
+            self.git("add", "archive.md")
+            self.check()
+
+        self.write("archive.md", archive.replace(link, f"<!-- {link} -->"))
+        self.commit("Fixture: previously unlisted issue")
+        self.write("archive.md", archive.replace(link, ""))
+        self.git("add", "archive.md")
+        self.check()
 
     def test_published_issue_cannot_be_renamed(self):
         self.add_edition("hills", "Everyday life", "Map reading")

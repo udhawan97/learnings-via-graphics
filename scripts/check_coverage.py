@@ -12,6 +12,11 @@ DESKS = ("Engineering", "Frontier technology", "Everyday life", "Work & money")
 BRIEF = re.compile(r"\]\((?:\.\./)?editions/([^/)]+)/brief\.md(?:#[^)]*)?\)")
 EDITION_LINK = re.compile(r"\]\((editions/(?!_template/)[^)#]+)(?:#[^)]*)?\)")
 ISSUE_LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\((?:\./)?(issues/[^)#\s]+)(?:#[^)\n]*)?\)")
+ISSUE_COMMENT = re.compile(
+    r"^ {0,3}<!--.*?(?:-->[^\n]*|\Z)"  # A comment block consumes its closing line.
+    r"|<!--(?:(?!<!--|\n[ \t]*\n).)*?-->",  # Inline: stop at another opener or a blank line.
+    re.MULTILINE | re.DOTALL,
+)
 ISSUE = re.compile(r"issues/(\d{4}-\d{2}-\d{2})\.md")
 WINDOW = 4
 
@@ -107,6 +112,12 @@ def featured_stories(ref, path, records=None):
     return features
 
 
+def issue_links(ref, page):
+    # Keep a boundary: removing a comment must not join a label to a destination.
+    source = ISSUE_COMMENT.sub("\n", read_file(ref, page))
+    return set(ISSUE_LINK.findall(source))
+
+
 def check_issues(base, head, compare, records):
     previous = set(git("ls-tree", "-r", "--name-only", base, "--", "issues").splitlines())
     changed = git("diff", "--no-renames", "--diff-filter=ACMT", "--name-only",
@@ -118,8 +129,8 @@ def check_issues(base, head, compare, records):
             raise ValueError(f"Published issue {path} cannot be removed")
 
     # The archive is the permanent entry point; README can rotate older issues out.
-    old_archive_links = set(ISSUE_LINK.findall(read_file(base, "archive.md")))
-    new_archive_links = set(ISSUE_LINK.findall(read_file(head, "archive.md")))
+    old_archive_links = issue_links(base, "archive.md")
+    new_archive_links = issue_links(head, "archive.md")
     for path in sorted((previous & old_archive_links) - new_archive_links):
         if ISSUE.fullmatch(path):
             raise ValueError(f"archive.md must keep its link to published issue {path}")
@@ -138,9 +149,10 @@ def check_issues(base, head, compare, records):
         if path in previous:
             continue
         # New issues must be reachable from both entry points in the reviewed tree.
-        for page in ("README.md", "archive.md"):
-            if path not in ISSUE_LINK.findall(read_file(head, page)):
-                raise ValueError(f"{page} must link to {path}")
+        if path not in issue_links(head, "README.md"):
+            raise ValueError(f"README.md must link to {path}")
+        if path not in new_archive_links:
+            raise ValueError(f"archive.md must link to {path}")
         earlier = sorted((name for name in issues if name < path), reverse=True)[:WINDOW]
         recent = {slug for name in earlier
                   for slug in featured_stories(base if name in previous else head, name).values()}
