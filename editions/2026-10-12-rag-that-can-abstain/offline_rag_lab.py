@@ -48,9 +48,27 @@ def retrieve(question: object, allowed_ids: set[str], *, min_overlap: int = 2):
     """Filter before scoring; abstain on weak or ambiguous top matches."""
     if type(min_overlap) is not int or min_overlap < 1:
         raise ValueError("min_overlap must be an integer of at least 1")
-    terms = tokens(question)
+    if type(question) is not str:
+        return None
     authorized_ids = _authorized_ids(allowed_ids)
     eligible = [doc for doc in DOCUMENTS if doc.doc_id in authorized_ids]
+    match = _best_match(question, eligible, min_overlap)
+    if match is None:
+        return None
+
+    # A high total overlap can hide a second, unsupported question. Ignore
+    # punctuation alone (like "?!"), but keep vague follow-ups like "What?".
+    parts = [part for part in question.split("?") if any(c.isalnum() for c in part)]
+    if len(parts) > 1:
+        for part in parts:
+            if _best_match(part, eligible, min_overlap) != match:
+                return None
+    return match
+
+
+def _best_match(question: str, eligible: list[Document], min_overlap: int) -> Document | None:
+    """Apply the same lexical gates to the full input and to each question."""
+    terms = tokens(question)
     ranked = sorted(
         ((len(terms & tokens(doc.text + " " + doc.title)), doc) for doc in eligible),
         key=lambda item: (-item[0], item[1].doc_id),
@@ -59,9 +77,7 @@ def retrieve(question: object, allowed_ids: set[str], *, min_overlap: int = 2):
         return None
     if ranked[0][0] / len(terms) < MIN_QUERY_COVERAGE:
         return None
-    multi_part = type(question) is str and bool(
-        re.search(r"(?:\b(?:and|also|plus)\b|;)", question.lower())
-    )
+    multi_part = re.search(r"(?:\b(?:and|also|plus)\b|;)", question.lower())
     if len(ranked) > 1 and (
         ranked[0][0] == ranked[1][0]
         or (multi_part and ranked[1][0] >= min_overlap)
