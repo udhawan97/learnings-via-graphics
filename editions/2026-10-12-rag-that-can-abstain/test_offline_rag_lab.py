@@ -58,6 +58,31 @@ class RetrievalGuardrails(unittest.TestCase):
         self.assertIn("NOT ENOUGH EVIDENCE", answer(question, self.allowed))
         self.assertIsNone(retrieve(question, self.allowed))
 
+    def test_a_strong_question_cannot_supply_evidence_for_another(self):
+        payment = "When do approved refunds return to the original payment method?"
+        penalty = "What is the enterprise contract cancellation penalty?"
+        window = "What is the refund request window?"
+        for question in (
+            f"{payment} {penalty}",
+            f"{penalty} {payment}",
+            f"{payment} {penalty} {payment}",
+            f"{window} {payment}",
+            f"{payment} customer refund payment method",  # Tied on its own.
+            f"{payment} What?",
+        ):
+            with self.subTest(question=question):
+                self.assertIsNone(retrieve(question, self.allowed))
+                self.assertIn("NOT ENOUGH EVIDENCE", answer(question, self.allowed))
+
+        self.assertIsNone(retrieve(f"{payment} {window}", {"POL-002"}))
+        self.assertIn("EVIDENCE [POL-002]", answer(payment, self.allowed))
+
+    def test_one_passage_must_meet_the_threshold_for_each_question(self):
+        question = "What is the refund request window? Is a receipt required?"
+        self.assertIn("EVIDENCE [POL-001]", answer(question, self.allowed))
+        self.assertIsNone(retrieve(question, self.allowed, min_overlap=3))
+        self.assertIn("EVIDENCE [POL-001]", answer("Is a receipt required??!", self.allowed))
+
     def test_query_coverage_boundary_is_inclusive(self):
         at_boundary = "refund request banana spaceship nebula"
         below_boundary = f"{at_boundary} volcano"
