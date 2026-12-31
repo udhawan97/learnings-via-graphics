@@ -8,6 +8,8 @@
 
 ## Newsletter issues
 
+[December 28, 2026 · What hasn’t happened yet?](issues/2026-12-28.md) — Decide what proves a cup lifted and what pays a bill in Frontier technology and Work & money.
+
 [December 23, 2026 · No reply. Should you send it again?](issues/2026-12-23.md) — Catch a pickup mix-up and avoid a duplicate poster order in Everyday life and Engineering.
 
 [December 22, 2026 · A fan, a clock and a traffic gate](issues/2026-12-22.md) — three prediction-and-reveal puzzles across Everyday life, Frontier technology and Engineering.
